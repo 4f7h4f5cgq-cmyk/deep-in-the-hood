@@ -2485,16 +2485,15 @@ const DATA = [
 {id:'from-dc', q:"Name a famous Black person from Washington, D.C.", like:"Marvin Gaye", people:true, t:{
  b:`Marvin Gaye; Duke Ellington; Taraji P. Henson|Taraji Henson; Kevin Durant|KD; Dave Chappelle`,
  s:`Chuck Brown; Wale`,
- l:`Samuel L. Jackson|Samuel L Jackson; Ginuwine; Shirley Horn; Elgin Baylor; Dave Bing; Adrian Dantley; John Thompson; Charles Drew; Eleanor Holmes Norton; Benjamin O. Davis Jr.; Billy Taylor`,
+ l:`Samuel L. Jackson|Samuel L Jackson; Ginuwine; Shirley Horn; Elgin Baylor; Dave Bing; Adrian Dantley; John Thompson; Charles Drew; Eleanor Holmes Norton; Benjamin O. Davis Jr.; Billy Taylor; Mýa|Mya|Mya Harrison; Ari Lennox; Johnny Gill`,
  r:`Petey Greene; Sterling Brown; Muriel Bowser`},
  gem:`Edward Brooke|Ed Brooke`},
 
-{id:'stars-lashana', q:"Name a movie or show starring Lashana Lynch", like:"Captain Marvel", t:{
- b:`Captain Marvel; No Time to Die; The Woman King|Woman King`,
- s:`Bob Marley: One Love|One Love; Matilda the Musical|Matilda`,
- l:`The Day of the Jackal|Day of the Jackal; Still Star-Crossed; Doctor Strange in the Multiverse of Madness|Multiverse of Madness; The Marvels|Marvels; Death in Paradise; Silent Witness; Bulletproof`,
- r:`Powder Room; Brotherhood; The Intergalactic Adventures of Max Cloud|Max Cloud; Ear for Eye; The Bill|Bill; The 7.39|7.39; Atlantis; Crims; Doctors`},
- gem:`Fast Girls`},
+{id:'media-reboots', q:"Name a remake, reboot or revival of a Black movie or TV show", like:"Bel-Air", t:{
+ b:`Bel-Air|Bel Air; Raven's Home|Ravens Home; The Proud Family: Louder and Prouder|Proud Family Louder and Prouder|Louder and Prouder; Coming 2 America; The Color Purple (2023)|The Color Purple musical movie`,
+ s:`Shaft (2000 or 2019)|Shaft; Roots (2016)|Roots remake`,
+ l:`Everybody Still Hates Chris; Good Times: Black Again|Good Times Black Again|Good Times (2024); Superfly (2018)|Superfly|SuperFly; Candyman (2021)|Candyman; House Party (2023)|House Party; White Men Can't Jump (2023)|White Men Cant Jump; Boomerang (BET series)|Boomerang; The Best Man: The Final Chapters|Best Man Final Chapters; Showtime at the Apollo (2017)|Showtime at the Apollo; The Wiz Live!|The Wiz Live; Live in Front of a Studio Audience|Good Times live|The Jeffersons live; Def Comedy Jam 25`},
+ gem:`Sparkle (2012)|Sparkle`},
 
 {id:'hist-panthersymbols', q:"Name a Black Panther Party slogan, symbol, title or publication", like:"Power to the People", t:{
  b:`All Power to the People|Power to the People; Ten-Point Program|Ten Point Program; Black beret|beret|berets; Leather jacket|black leather jacket; The Black Panther|The Black Panther newspaper|Black Panther newspaper`,
@@ -3128,11 +3127,12 @@ const DATA = [
  r:`Mark Ingram II; Mark Collins; Mark Blount; Mark Bryant; Marc Jackson`},
  gem:`Marc Hannah`},
 
-{id:'people-sculptors', q:"Name a Black sculptor", like:"Augusta Savage", people:true, t:{
- b:`Augusta Savage; Edmonia Lewis; Elizabeth Catlett; Simone Leigh; Kara Walker`,
- s:`Richmond Barthé|Richmond Barthe; Martin Puryear`,
- l:`Meta Vaux Warrick Fuller|Meta Warrick Fuller; Richard Hunt; Ed Hamilton; Betye Saar; Alison Saar; Melvin Edwards|Mel Edwards; Barbara Chase-Riboud; Thornton Dial; Sargent Johnson; May Howard Jackson; Nancy Elizabeth Prophet; Hank Willis Thomas; Theaster Gates; Chakaia Booker; Whitfield Lovell; Lorenzo Pace; Ed Dwight; John Wilson; Isaac Scott Hathaway`},
- gem:`Selma Burke`},
+{id:'life-tired', q:"Name a way to say you're tired or sleepy", like:"knocked out", t:{
+ b:`Knocked out|knocked; Sleepy|so sleepy; Exhausted; Beat|I'm beat|Im beat; Dead tired|dog tired|bone tired`,
+ s:`Running on fumes|running on empty; Drained`,
+ l:`Worn out; Tired tired; Wiped out; Pooped; Bushed; Tuckered out; Fried; Spent; Burnt out|burned out; Gassed; Zonked; Nodding off|nodding; Out like a light; Can't keep my eyes open|cant keep my eyes open|eyes heavy; About to crash|crashing; Catching Z's|catching zs|Z's; Done|I'm done; Dead|I'm dead; Cooked; Sleep deprived`,
+ r:`Dead on my feet; Lights out; Hit the hay; Ready for bed`},
+ gem:`The itis|itis|food coma`},
 
 {id:'song-dianaross', q:"Name a Diana Ross or Supremes song", like:"Baby Love", t:{
  b:`Stop! In the Name of Love|Stop in the Name of Love; Baby Love; Ain't No Mountain High Enough; I'm Coming Out; Upside Down; Where Did Our Love Go`,
@@ -19497,7 +19497,56 @@ const DATA = [
  s:`Clyde Drexler; Tyrese Maxey`,
  l:`Deron Williams; Myles Turner; Larry Johnson|Grandmama; Spud Webb; Dennis Rodman; Kendrick Perkins; Stephen Jackson; Rashard Lewis; DeAndre Jordan; T.J. Ford|TJ Ford; Marcus Smart; Jarrett Allen; Gerald Green; Daniel Gibson|Boobie Gibson; Emeka Okafor; Justise Winslow; Shaquille O'Neal|Shaq; Trae Young`,
  r:`Damion James; Kelly Oubre Jr.|Kelly Oubre; Jarrett Culver`},
- gem:`Zelmo Beaty|Big Z`}
+ gem:`Zelmo Beaty|Big Z`},
+
+{id:'sport-rivalries', q:"Name a famous sports rivalry involving Black stars", like:"Magic vs. Bird", t:{
+ b:`Magic vs. Bird|Magic vs Bird|Magic Johnson vs. Larry Bird; Ali vs. Frazier|Ali vs Frazier|Muhammad Ali vs. Joe Frazier; Venus vs. Serena|Venus vs Serena|Serena vs. Venus; Lakers vs. Celtics|Lakers vs Celtics|Celtics vs. Lakers; Bulls vs. Pistons|Jordan vs. the Pistons|Jordan vs. the Bad Boys`,
+ s:`Russell vs. Chamberlain|Bill Russell vs. Wilt Chamberlain|Wilt vs. Russell; LeBron vs. Curry|Cavs vs. Warriors|Warriors vs. Cavaliers`,
+ l:`Reggie Miller vs. the Knicks|Reggie Miller vs. Spike Lee|Knicks vs. Pacers; Knicks vs. Bulls|Ewing vs. Jordan; Leonard vs. Hearns|Sugar Ray Leonard vs. Thomas Hearns; Leonard vs. Duran|Sugar Ray Leonard vs. Roberto Duran; Hagler vs. Hearns; Leonard vs. Hagler; Ali vs. Foreman|Rumble in the Jungle; Ali vs. Liston; Ali vs. Norton; Joe Louis vs. Max Schmeling|Louis vs. Schmeling; Holyfield vs. Bowe; Serena vs. Sharapova; Tiger vs. Phil|Tiger Woods vs. Phil Mickelson; Dr. J vs. Bird|Sixers vs. Celtics; Grambling vs. Southern|Bayou Classic; Howard vs. Hampton|The Real HU; FAMU vs. Bethune-Cookman|Florida Classic; Alabama State vs. Alabama A&M|Magic City Classic; Jackson State vs. Alcorn State|Soul Bowl; NC A&T vs. NC Central|Aggie-Eagle Classic`,
+ r:`Isiah vs. Magic|Pistons vs. Lakers; Tuskegee vs. Morehouse|Tuskegee-Morehouse Classic; Jack Johnson vs. Jim Jeffries`},
+ gem:`Satchel Paige vs. Josh Gibson|Paige vs. Gibson|Satchel Paige vs Josh Gibson`},
+
+{id:'music-empower', q:"Name a women's empowerment anthem by a Black artist", like:"Independent Women", t:{
+ b:`Independent Women|Independent Women Part I; Survivor; Run the World (Girls)|Run the World|Girls; Respect; I'm Every Woman|Im Every Woman`,
+ s:`U.N.I.T.Y.|UNITY; No Scrubs`,
+ l:`Formation; Single Ladies|Single Ladies (Put a Ring on It); ***Flawless|Flawless; Grown Woman; Brown Skin Girl; Truth Hurts; Good as Hell; I Will Survive; Unpretty; Video; I Am Not My Hair; Strength, Courage & Wisdom|Strength Courage and Wisdom; Rise Up; Superwoman; Girl on Fire; Sisters Are Doin' It for Themselves|Sisters Are Doing It for Themselves; Just Fine; No More Drama; Bossy; Miss Independent; Woman; Savage; Don't Touch My Hair|Dont Touch My Hair; Me, Myself and I|Me Myself and I`,
+ r:`Freedom; Bills, Bills, Bills|Bills Bills Bills; Diva`},
+ gem:`Ladies First`},
+
+{id:'people-ja', q:"Name a famous Black person whose first name starts with 'Ja' (not James)", like:"Jamie Foxx", people:true, t:{
+ b:`Jamie Foxx; Janet Jackson; Jay-Z|Jay Z; Jada Pinkett Smith|Jada; Ja Morant`,
+ s:`Ja Rule; Jalen Hurts`,
+ l:`Jaden Smith; Janelle Monáe|Janelle Monae; Jazmine Sullivan; Jasmine Guy; Jaleel White; Jaylen Brown; Jason Kidd; Jabari Parker; Jahlil Okafor; Jameis Winston; Ja'Marr Chase|JaMarr Chase; JaVale McGee; Jaheim; Jalen Rose; Jalen Green; Jamal Murray; Jamal Crawford; Jamal Lewis; Jackie Robinson; Jackie Joyner-Kersee; Jackie Wilson; Jasmine Crockett; Jason Derulo; Jason Weaver; Jamie Hector; Jamila Woods; Jason Collins`,
+ r:`Jaki Byard; Jason Taylor; Jamal Anderson`},
+ gem:`Jarena Lee`},
+
+{id:'life-broke', q:"Name a way to say you're broke", like:"down bad", t:{
+ b:`Broke|flat broke|dead broke|broke as a joke; Down bad; Pockets light|light in the pockets|pockets hurting; Strapped|strapped for cash; Money tight|it's tight right now|things tight`,
+ s:`Running on E|on E|on empty; Waiting on payday|payday Friday|till payday`,
+ l:`Ain't got two nickels to rub together|two nickels to rub together; Living paycheck to paycheck|paycheck to paycheck; Short|a little short|coming up short; Busted|busted and disgusted; Bummy; I ain't got it|aint got it|I don't have it; Struggling|the struggle|struggle; Scraping by|scraping|barely getting by; Brokie|brokey; Down to my last dollar|last dollar|my last dime; Can't afford it|cant afford it; Ramen noodle money|living on noodles|noodles; Hand to mouth; Brokity broke; Too po'|po'|poor`,
+ r:`Financially embarrassed; Can't even afford to pay attention|cant afford to pay attention; Ain't got a dime|not a dime`},
+ gem:`Robbing Peter to pay Paul|rob Peter to pay Paul`},
+
+{id:'life-videogames', q:"Name a video game Black families played growing up", like:"Madden", t:{
+ b:`Madden|Madden NFL; NBA 2K|2K; Mortal Kombat; Street Fighter|Street Fighter II; Super Mario Bros.|Super Mario|Mario`,
+ s:`Grand Theft Auto|GTA|San Andreas|GTA San Andreas; Call of Duty|COD`,
+ l:`Duck Hunt; Tekken; NBA Jam; NFL Blitz; Fortnite; Sonic the Hedgehog|Sonic; Pac-Man|Pac Man; Tetris; Halo; Super Smash Bros.|Smash Bros|Smash; GoldenEye 007|GoldenEye; Mario Kart; Contra; Punch-Out!!|Punch Out; Pokemon|Pokémon; Def Jam Vendetta; Def Jam: Fight for NY|Fight for NY; Spider-Man: Miles Morales|Miles Morales; Crash Bandicoot; FIFA; NBA Live; NBA Street; Mario Party; Wii Sports; Just Dance; Guitar Hero; Dance Dance Revolution|DDR; Donkey Kong; Teenage Mutant Ninja Turtles|TMNT|Ninja Turtles; The Legend of Zelda|Zelda; Minecraft; Roblox; Tony Hawk's Pro Skater|Tony Hawk; Spyro; Need for Speed; Galaga; Frogger`,
+ r:`Midnight Club; Streets of Rage; Double Dragon; Bully`},
+ gem:`Tecmo Bowl|Tecmo Super Bowl`},
+
+{id:'africa-ghanatrip', q:"Name a place or thing on a heritage trip to Ghana", like:"Cape Coast Castle", t:{
+ b:`Cape Coast Castle|Cape Coast; Elmina Castle|Elmina; Door of No Return; Jollof|jollof rice; Kente|kente cloth`,
+ s:`Accra; Kakum National Park|Kakum|Kakum canopy walk|canopy walkway`,
+ l:`Kwame Nkrumah Memorial Park|Nkrumah Mausoleum|Kwame Nkrumah Mausoleum; W.E.B. Du Bois Centre|Du Bois Centre|Du Bois house; Makola Market; Labadi Beach; Year of Return; Detty December; AfroFuture|Afrochella; Fufu; Waakye; Kelewele; Banku; Kumasi; Manhyia Palace; Jamestown|Jamestown Lighthouse; Chale Wote|Chale Wote Street Art Festival; Osu|Oxford Street; PANAFEST|Panafest; Emancipation Day; Adinkra symbols|adinkra; Shito; Red-red|red red; Tro tro|trotro; Black Star Square|Independence Square|Black Star Gate`,
+ r:`Bonwire|Bonwire kente village; Kejetia Market; Aburi Botanical Gardens|Aburi; Nzulezu|Nzulezu stilt village; Wli Falls; Mole National Park`},
+ gem:`Assin Manso|Assin Manso Slave River|Ancestral Slave River Park|Donkor Nsuo|the last bath`},
+
+{id:'people-doctorname', q:"Name a famous Black person known as 'Dr.' (like Dr. Dre)", like:"Dr. Dre", t:{
+ b:`Dr. Dre|Dr Dre; Dr. J|Dr J|Julius Erving; Dr. Martin Luther King Jr.|Dr. King|MLK|Martin Luther King; Dr. Maya Angelou|Maya Angelou; Dr. Cornel West|Cornel West`,
+ s:`Dr. Bobby Jones|Bobby Jones; Dr. Ben Carson|Ben Carson`,
+ l:`Dr. Charles Drew|Charles Drew; Dr. Dorothy Height|Dorothy Height; Dr. Mae Jemison|Mae Jemison; Dr. Henry Louis Gates Jr.|Henry Louis Gates|Skip Gates; Dr. Michael Eric Dyson|Michael Eric Dyson; Dr. Neil deGrasse Tyson|Neil deGrasse Tyson; Dr. W.E.B. Du Bois|W.E.B. Du Bois|Du Bois; Dr. Carter G. Woodson|Carter G. Woodson; Dr. Angela Davis|Angela Davis; Dr. Marc Lamont Hill|Marc Lamont Hill; Dr. Heavenly|Dr. Heavenly Kimes; Dr. Jackie Walters|Dr. Jackie; Dr. Ian Smith|Ian Smith; Dr. Jamal Bryant|Jamal Bryant; Dr. Mary McLeod Bethune|Mary McLeod Bethune; Dr. Kizzmekia Corbett|Kizzmekia Corbett; Dr. Johnnetta Cole|Johnnetta Cole; Dr. Benjamin Mays|Benjamin Mays; Dr. Bernice King|Bernice King`,
+ r:`Dr. Dunkenstein|Darryl Dawkins; Dr. Ruth Simmons|Ruth Simmons`},
+ gem:`Dr. Funkenstein|George Clinton`}
 ];
 
 </script>
