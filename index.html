@@ -3282,7 +3282,7 @@ const DATA = [
 {id:'gen-movies1997', q:"Name a movie with a Black lead released in 1997", like:"Soul Food", t:{
  b:`Soul Food; Love Jones; Men in Black|MIB; Jackie Brown`,
  s:`Booty Call; B.A.P.S.|BAPS`,
- l:`Rosewood; Hoodlum; Gridlock'd|Gridlockd; Steel; Metro; Money Talks; Nothing to Lose; How to Be a Player|Def Jam's How to Be a Player; Kiss the Girls; Amistad; Good Burger; Spawn; Dangerous Ground; Sprung`,
+ l:`Rosewood; Hoodlum; Gridlock'd|Gridlockd; Steel; Metro; Money Talks; Nothing to Lose; How to Be a Player|Def Jam's How to Be a Player; Kiss the Girls; Amistad; Good Burger; Spawn; Dangerous Ground; Sprung; One Eight Seven|187`,
  r:`I'm Bout It|Im Bout It`},
  gem:`Eve's Bayou|Eves Bayou`},
 
@@ -3305,16 +3305,15 @@ const DATA = [
 {id:'people-kennedyhonors', q:"Name a Black Kennedy Center Honoree", like:"Aretha Franklin", people:true, t:{
  b:`Aretha Franklin; Stevie Wonder; Oprah Winfrey; Tina Turner; Diana Ross`,
  s:`Ray Charles; Sidney Poitier; Ella Fitzgerald; Quincy Jones; Morgan Freeman`,
- l:`Marian Anderson; Leontyne Price; Count Basie; Katherine Dunham; Lena Horne; Sammy Davis Jr.; Alvin Ailey; Harry Belafonte; Dizzy Gillespie; Lionel Hampton; Arthur Mitchell; B.B. King; Jessye Norman; Judith Jamison; Chuck Berry; James Earl Jones; Ruby Dee; Ossie Davis; Smokey Robinson; Herbie Hancock; Al Green; Cicely Tyson; Mavis Staples; LL Cool J; Lionel Richie; Earth, Wind & Fire|Earth Wind and Fire; Debbie Allen; Berry Gordy; Gladys Knight; Queen Latifah; Dionne Warwick`,
+ l:`Marian Anderson; Leontyne Price; Count Basie; Katherine Dunham; Lena Horne; Sammy Davis Jr.; Alvin Ailey; Harry Belafonte; Dizzy Gillespie; Lionel Hampton; Arthur Mitchell; B.B. King; Jessye Norman; Judith Jamison; Chuck Berry; James Earl Jones; Ruby Dee; Ossie Davis; Smokey Robinson; Herbie Hancock; Al Green; Cicely Tyson; Mavis Staples; LL Cool J; Lionel Richie; Earth, Wind & Fire|Earth Wind and Fire; Debbie Allen; Berry Gordy; Gladys Knight; Queen Latifah; Dionne Warwick; Gloria Gaynor`,
  r:`Fayard Nicholas|Harold Nicholas|The Nicholas Brothers|Nicholas Brothers; Benny Carter; Grace Bumbry; Bill T. Jones; Sonny Rollins; Buddy Guy; Wayne Shorter; Carmen de Lavallade`},
  gem:`Marion Williams`},
 
-{id:'album-curtis', q:"Name a Curtis Mayfield album", like:"Super Fly", t:{
- b:`Super Fly|Superfly; Curtis; Roots; Back to the World`,
- s:`Curtis/Live!|Curtis Live; Sweet Exorcist`,
- l:`Got to Find a Way; Give, Get, Take and Have|Give Get Take and Have; Never Say You Can't Survive; Short Eyes; Do It All Night; Heartbeat; Something to Believe In; Love Is the Place; Honesty; Take It to the Streets; We Come in Peace with a Message of Love; New World Order; Curtis in Chicago; The Right Combination; The Return of Superfly|Return of Superfly`,
- r:`Live in Europe; People Get Ready: Live at Ronnie Scott's|Live at Ronnie Scott's|Live at Ronnie Scotts; People Get Ready: The Curtis Mayfield Story|The Curtis Mayfield Story`},
- gem:`There's No Place Like America Today`},
+{id:'carib-christmas', q:"Name a Caribbean Christmas tradition, food or drink", like:"sorrel", t:{
+ b:`Sorrel; Black cake|Christmas cake|rum cake; Christmas ham|ham; Parang; Ponche de crème|Ponche de creme|Punch-a-crème`,
+ s:`Junkanoo; Pastelles`,
+ l:`Grand Market; Jonkonnu|John Canoe; Coquito; Lechón|Lechon; Arroz con gandules; Parrandas; Aguinaldos; Three Kings Day|Día de Reyes; Nochebuena; Pepperpot; Garlic pork; Jug jug|Jug-jug; Great cake; Christmas morning in Queen's Park|Queen's Park; Sweet bread; Kremas|Cremas; Réveillon|Reveillon; Pastel en hoja|Pasteles en hoja; Rice and gungo peas|gungo peas; Ginger beer; Pernil; Misa de Gallo|Midnight Mass`},
+ gem:`Chanté Nwèl|Chante Nwel`},
 
 {id:'sport-jets', q:"Name a Black New York Jets legend", like:"Curtis Martin", people:true, t:{
  b:`Curtis Martin; Darrelle Revis|Revis Island; Sauce Gardner|Ahmad Gardner; Freeman McNeil; Keyshawn Johnson`,
@@ -3322,19 +3321,20 @@ const DATA = [
  l:`Wesley Walker; Mo Lewis; Al Toon; Winston Hill; Emerson Boozer; Verlon Biggs; LaDainian Tomlinson; Santana Moss; Laveranues Coles; Jerricho Cotchery; Brandon Marshall; Muhammad Wilkerson; Sheldon Richardson; Quinnen Williams; D'Brickashaw Ferguson|DBrickashaw Ferguson; Leon Washington; Aaron Glenn; Victor Green; James Hasty`},
  gem:`Matt Snell`},
 
-{id:'song-common', q:"Name a Common song", like:"The Light", t:{
- b:`The Light; Go!|Go; I Used to Love H.E.R.|I Used to Love Her; Glory; The Corner`,
- s:`Come Close; Testify`,
- l:`The 6th Sense|The Sixth Sense; Faithful; The People; Universal Mind Control; Retrospect for Life; Black America Again; Kingdom; Love of My Life (An Ode to Hip Hop)|Love of My Life; Letter to the Free; Drivin' Me Wild|Drivin Me Wild|Driving Me Wild; Blue Sky`,
- r:`Chi-City|Chi City; Breaker 1/9|Breaker 19|Breaker One Nine; Reminding Me (Of Sef)|Reminding Me; Dooinit; Geto Heaven Part Two|Geto Heaven|Ghetto Heaven`},
- gem:`Resurrection`},
+{id:'hist-kwanzaa', q:"Name a Kwanzaa principle or symbol", like:"Umoja", t:{
+ b:`Umoja (unity)|Umoja|unity; Kinara (candle holder)|Kinara|candle holder; Kujichagulia (self-determination)|Kujichagulia|self-determination; Imani (faith)|Imani|faith`,
+ s:`Nia (purpose)|Nia|purpose; Kuumba (creativity)|Kuumba|creativity`,
+ l:`Ujima (collective work and responsibility)|Ujima|collective work and responsibility; Ujamaa (cooperative economics)|Ujamaa|cooperative economics; Mishumaa Saba (seven candles)|Mishumaa Saba|seven candles|candles; Mkeka (mat)|Mkeka|mat; Mazao (crops)|Mazao|crops|fruit; Muhindi (corn)|Muhindi|corn; Zawadi (gifts)|Zawadi|gifts; Bendera (flag)|Bendera|red black and green flag; Karamu (feast)|Karamu|feast; Nguzo Saba (seven principles)|Nguzo Saba|seven principles; Habari Gani (greeting)|Habari Gani`,
+ r:`Heri za Kwanzaa (Happy Kwanzaa)|Heri za Kwanzaa|Happy Kwanzaa; Siku ya Taamuli (day of meditation)|Siku ya Taamuli|day of meditation; Tambiko (libation)|Tambiko|libation`},
+ gem:`Kikombe cha Umoja (unity cup)|Kikombe cha Umoja|unity cup`},
 
-{id:'from-buffalo', q:"Name a famous Black person from Buffalo", like:"Rick James", people:true, t:{
- b:`Rick James; Westside Gunn; Conway the Machine|Conway; Benny the Butcher; Brian McKnight`,
- s:`Grover Washington Jr.|Grover Washington; Bob Lanier`,
- l:`Stevie J.|Stevie J; Lucky Peterson; Dr. Lonnie Smith|Lonnie Smith; Darrell Banks; Armani Caesar; Che Noir; Charles Gayle; David Goggins; Greg Oden; Clifford Robinson; Jesse L. Martin|Jesse Martin; Beverly Johnson; Jessica White; Ruben Santiago-Hudson; Ishmael Reed`,
- r:`Juini Booth; Corey Graham; Lazar Hayward; Trevor Ruffin; Loren Stokes; Damone Brown; Jordan Nwora`},
- gem:`Lucille Clifton`},
+{id:'movies', q:"Name a classic Black movie", like:"Friday", t:{
+ b:`Friday; Coming to America; Boyz n the Hood|Boyz in the Hood|Boys in the Hood; Love & Basketball|Love and Basketball; Set It Off`,
+ s:`Love Jones; The Color Purple|Color Purple`,
+ l:`Menace II Society|Menace 2 Society; Waiting to Exhale; The Best Man|Best Man; Soul Food; Harlem Nights; House Party; Juice; Paid in Full; Baby Boy; Poetic Justice; Brown Sugar; Deliver Us from Eva; Two Can Play That Game; What's Love Got to Do with It|Whats Love Got to Do with It; Purple Rain; Krush Groove; Sparkle; Cooley High; Claudine; Car Wash; Uptown Saturday Night; Let's Do It Again|Lets Do It Again; Boomerang; Life; Bad Boys; Barbershop; Beauty Shop; Drumline; Stomp the Yard; ATL; The Wood|Wood; Higher Learning; Jason's Lyric|Jasons Lyric; New Jack City; Above the Rim; Belly; Dolemite|Dolemite Is My Name; Shaft; Super Fly|Superfly; Glory; Lady Sings the Blues; Mahogany; Hollywood Shuffle; I'm Gonna Git You Sucka|Im Gonna Git You Sucka; Don't Be a Menace to South Central While Drinking Your Juice in the Hood|Dont Be a Menace; Next Friday; Friday After Next; How Stella Got Her Groove Back; The Five Heartbeats|Five Heartbeats; Sister Act; The Preacher's Wife|Preachers Wife; Eve's Bayou|Eves Bayou; Moonlight; Get Out; Black Panther; Malcolm X; Do the Right Thing; Selma; 12 Years a Slave|Twelve Years a Slave; Hidden Figures; Ray; Dreamgirls; Fences; The Wiz|Wiz; Antwone Fisher; Crooklyn; School Daze; Dead Presidents; A Thin Line Between Love and Hate|Thin Line Between Love and Hate; Mo' Money|Mo Money; Sugar Hill; Hav Plenty; Disappearing Acts; Jumping the Broom; Think Like a Man; Girls Trip; The Best Man Holiday|Best Man Holiday; Hustle & Flow|Hustle and Flow; Akeelah and the Bee; Notorious; Straight Outta Compton; Creed; Sinners; One Night in Miami|One Night in Miami...; Judas and the Black Messiah; Ma Rainey's Black Bottom|Ma Raineys Black Bottom; Queen & Slim|Queen and Slim; Dope; Fruitvale Station; If Beale Street Could Talk; Just Mercy; The Harder They Fall|Harder They Fall; Coming 2 America; The Woman King|Woman King; American Fiction; Beyond the Lights`,
+ r:`Daughters of the Dust; A Raisin in the Sun|Raisin in the Sun; Sounder; Carmen Jones; Stormy Weather; Cabin in the Sky; Guess Who's Coming to Dinner|Guess Whos Coming to Dinner; In the Heat of the Night; To Sir, with Love|To Sir with Love; Lilies of the Field; Buck and the Preacher; Cotton Comes to Harlem; Coffy; Foxy Brown; Cleopatra Jones; Blacula; The Mack; Black Caesar; Trouble Man; Which Way Is Up?|Which Way Is Up; Bustin' Loose|Bustin Loose; Stir Crazy; The Meteor Man|Meteor Man; Pariah; To Sleep with Anger; Paris Is Burning; Just Another Girl on the I.R.T.|Just Another Girl on the IRT; Chameleon Street; The Inkwell|Inkwell; Class Act`,
+ o:`Sweet Sweetback's Baadasssss Song|Sweet Sweetback; Losing Ground; Ganja & Hess|Ganja and Hess; Nothing But a Man; The Spook Who Sat by the Door|Spook Who Sat by the Door; Bush Mama; Body and Soul; Within Our Gates; The Scar of Shame|Scar of Shame`},
+ gem:`Killer of Sheep`},
 
 {id:'sport-te', q:"Name a Black NFL tight end", like:"Shannon Sharpe", people:true, t:{
  b:`Shannon Sharpe; Antonio Gates; Vernon Davis; Kellen Winslow`,
@@ -3363,12 +3363,11 @@ const DATA = [
  l:`Davido; Tems; Rema; Asake; Tiwa Savage; Yemi Alade; Olamide; 2Baba|2Face Idibia; Femi Kuti; Seun Kuti; King Sunny Adé|King Sunny Ade; Ebenezer Obey; Sade|Sade Adu; Jay-Jay Okocha; Nwankwo Kanu|Kanu; Victor Osimhen; John Obi Mikel; Ngozi Okonjo-Iweala; Aliko Dangote; Nnamdi Azikiwe; Obafemi Awolowo; Ken Saro-Wiwa; Ben Okri; Buchi Emecheta; Flora Nwapa; Amos Tutuola; Genevieve Nnaji; Masai Ujiri`},
  gem:`Funmilayo Ransome-Kuti|Funmilayo Ransome Kuti`},
 
-{id:'named-darryl', q:"Name a famous Black person named Darryl (or Darrell or Daryl)", like:"Darryl Strawberry", people:true, t:{
- b:`Darryl Strawberry; Darryl Dawkins|Chocolate Thunder; Darrell Green; Darryl McDaniels|DMC`,
- s:`Darryl Stingley; Daryl Mitchell`,
- l:`Darrell Griffith; Darrell Walker; Darryl Jones; Darryl Pinckney; Darrell Armstrong; Darryl M. Bell|Darryl Bell; Darryl Talley; Darryl Hamilton; Darrell Arthur; Darrelle Revis; D.L. Hughley|Darryl Hughley`,
- r:`Darryl Lewis; Darryl Grant`},
- gem:`Darryl Hill`},
+{id:'media-church', q:"Name a movie or show centered on a Black church", like:"Greenleaf", t:{
+ b:`Greenleaf; Amen; The Preacher's Wife|Preachers Wife; The Fighting Temptations|Fighting Temptations`,
+ s:`The Soul Man|Soul Man; Saints & Sinners|Saints and Sinners`,
+ l:`Honk for Jesus. Save Your Soul.|Honk for Jesus Save Your Soul; Black Nativity; Woman Thou Art Loosed; Pastor Brown; First Sunday; The Gospel|Gospel; Preachers of L.A.|Preachers of LA; Red Hook Summer; Go Tell It on the Mountain; The Amen Corner|Amen Corner; Joyful Noise; Preaching to the Choir; Preacher's Kid|Preachers Kid; Let the Church Say Amen; The Choir Director|Choir Director; Church Girl`},
+ gem:`Say Amen, Somebody|Say Amen Somebody`},
 
 {id:'surname-holmes', q:"Name a famous Black person with the last name Holmes", like:"Larry Holmes", people:true, t:{
  b:`Larry Holmes; Priest Holmes; Santonio Holmes`,
@@ -3917,12 +3916,12 @@ const DATA = [
  r:`A Cross to Bear|Cross to Bear; The Leisure Seeker|Leisure Seeker; Jane and Emma; The Devil to Pay|Devil to Pay; It's Time|Its Time; Bygone Billy; Parallel; Hap and Leonard; For Colored Girls Who Have Considered Suicide / When the Rainbow Is Enuf|For Colored Girls Who Have Considered Suicide`},
  gem:`The Haves and the Have Nots|Haves and the Have Nots`},
 
-{id:'stars-glynnturman', q:"Name a movie or show starring Glynn Turman", like:"Cooley High", t:{
- b:`Cooley High; A Different World|Different World; Ma Rainey's Black Bottom|Ma Raineys Black Bottom; Fargo`,
- s:`The Wire|Wire; In Treatment`,
- l:`Gremlins; Peyton Place; Men of Honor; Rustin; How to Get Away with Murder; Deep Cover; How Stella Got Her Groove Back; Super 8; Burlesque; Takers; Bumblebee; 80 for Brady; The Way Back|Way Back; Light It Up; The Inkwell|Inkwell; Sahara; Race; Bright; Penitentiary II; The River Niger|River Niger; Five on the Black Hand Side; Together Brothers; Thomasine & Bushrod|Thomasine and Bushrod; Horizon: An American Saga – Chapter 2|Horizon Chapter 2; Outlaw Johnny Black; Queen Sugar; House of Lies; Mr. Mercedes; Power; Power Book II: Ghost|Power Book II; Black-ish|Blackish; The Neighborhood|Neighborhood; Women of the Movement; Percy Jackson and the Olympians; Black Cake; The Bernie Mac Show|Bernie Mac Show; All of Us; Julia; Room 222; The Mod Squad|Mod Squad; Hawaii Five-O|Hawaii Five 0; The Paper Chase|Paper Chase; The White Shadow|White Shadow; Fame; The Greatest American Hero|Greatest American Hero; The Love Boat|Love Boat; Fantasy Island; Murder, She Wrote|Murder She Wrote; Matlock; The Redd Foxx Show|Redd Foxx Show; JAG; Cold Case; ER; Scrubs; Southland; Suits; Criminal Minds; Claws; American Gods; Better Things; Revolution; FlashForward|Flash Forward; Alcatraz; NCIS: Los Angeles|NCIS Los Angeles; FBI: Most Wanted|FBI Most Wanted; The Proud Family: Louder and Prouder|Louder and Prouder; Paradise; The Big Cigar|Big Cigar; Diarra from Detroit; Stillwater`,
- r:`Honky; A.W.O.L.; The Nine Lives of Fritz the Cat; The Serpent's Egg; A Hero Ain't Nothin' but a Sandwich; Out of Bounds; Subterfuge; Psalms from the Underground; The Visit; Air Rage; The Seat Filler|Seat Filler; City Teacher; Kings of the Evening; Preaching to the Pastor; Supremacy; Forcin' the Blues; John Dies at the End; The Obama Effect; The Pastor's Secrets; Act Like You Love Me; Dakota's Summer; Last Chance; Solace; Windows on the World; Justine; Sextuplets; The Devil You Know; Straw; Horizon: An American Saga – Chapter 3|Horizon Chapter 3; The Play of the Week; Daktari; CBS Playhouse; Carter's Army; In Search of America; Storefront Lawyers; The Doris Day Show; Cannon; The Rookies; Ceremonies in Dark Old Men; The Blue Knight; Visions; Minstrel Man; The Tony Randall Show; Centennial; Palmerstown, U.S.A.|Palmerstown USA; Thornwell; Cass Malloy; Manimal; Lottery!; Secrets of a Married Man; T.J. Hooker|TJ Hooker; Hot Pursuit; Riptide; American Playhouse; Hail to the Chief; The Twilight Zone|Twilight Zone; J.J. Starbuck; Freddy's Nightmares; Race to Freedom: The Underground Railroad|Race to Freedom; The Lazarus Man; Rebound: The Legend of Earl "The Goat" Manigault|Rebound; Millennium; Buffalo Soldiers; The Magnificent Seven; Freedom Song; Strange World; Resurrection Blvd.; Big Apple; The Lyon's Den; Law & Order: Criminal Intent|Law and Order Criminal Intent; Law & Order: Special Victims Unit|Law and Order SVU|SVU; Murder 101; Night Life; Detroit 1-8-7|Detroit 187; The Defenders; Proof; Graves; Brothered Up; Documentary Now!; The Red Line; Close Enough; Guillermo del Toro's Cabinet of Curiosities|Cabinet of Curiosities`},
- gem:`J.D.'s Revenge|JDs Revenge`},
+{id:'music-hits2003', q:"Name a hit song by a Black artist from 2003", like:"In Da Club", t:{
+ b:`In Da Club|In the Club; Crazy in Love; Get Low; Right Thurr|Right There; Hey Ya!|Hey Ya`,
+ s:`Get Busy; 21 Questions`,
+ l:`P.I.M.P.|PIMP; Miss You; Beautiful; Excuse Me Miss; Baby Boy; Frontin'|Frontin; Damn!|Damn; Stand Up; Rock wit U (Awww Baby)|Rock wit U|Rock With You|Awww Baby; Into You; Can't Let You Go|Cant Let You Go; So Gone; Walked Outta Heaven; Put That Woman First; Love of My Life (An Ode to Hip Hop)|Love of My Life; Like Glue; Say Yes; Holidae In|Holiday Inn; How You Gonna Act Like That; Magic Stick; Mesmerize; Never Scared; Pump It Up; Air Force Ones|Air Force 1s`,
+ r:`Sick of Being Lonely; Emotional Rollercoaster; Officially Missing You; Clubbin; Comin' from Where I'm From|Comin from Where Im From; In Those Jeans`},
+ gem:`Never Leave You (Uh Oooh, Uh Oooh)|Never Leave You|Uh Oooh`},
 
 {id:'album-future', q:"Name a Future album or mixtape", like:"DS2", t:{
  b:`DS2|Dirty Sprite 2; Pluto; Future; Hndrxx|HNDRXX; What a Time to Be Alive`,
@@ -3978,12 +3977,12 @@ const DATA = [
  r:`It's Serious; Feel Me; Just Be Yourself|Be Yourself; Style; Alligator Woman; Hangin' Downtown|Hanging Downtown; She's Mine; Find My Way; Keep It Hot; We're Goin' Out Tonight|We're Going Out Tonight`},
  gem:`Rigor Mortis`},
 
-{id:'people-librarians', q:"Name a Black librarian or archivist", like:"Carla Hayden", people:true, t:{
- b:`Carla Hayden; Arturo Schomburg|Arturo Alfonso Schomburg; Dorothy Porter|Dorothy Porter Wesley`,
- s:`Augusta Baker; Regina Anderson Andrews|Regina Andrews`,
- l:`Vivian Harsh; Clara Stanton Jones; E.J. Josey; Charlemae Rollins; Daniel Murray; Jean Blackwell Hutson; Effie Lee Morris; Virginia Lacy Jones; Arna Bontemps; Nella Larsen`,
- r:`Sadie Peterson Delaney|Sadie Delaney; Eliza Atkins Gleason; Ann Allen Shockley; Jessie Carney Smith; Edward Christopher Williams`},
- gem:`Belle da Costa Greene`},
+{id:'gen-kendrick', q:"Name something tied to Kendrick Lamar (not a song)", like:"Compton", t:{
+ b:`Compton; Pulitzer Prize|Pulitzer; Super Bowl halftime show|Super Bowl|halftime show; good kid, m.A.A.d city|good kid maad city|GKMC; DAMN.|DAMN`,
+ s:`To Pimp a Butterfly|TPAB; Top Dawg Entertainment|TDE`,
+ l:`Kung Fu Kenny; K.Dot|K Dot; GNX; Mr. Morale & the Big Steppers|Mr Morale and the Big Steppers|Mr. Morale; Section.80|Section 80; untitled unmastered.|untitled unmastered; pgLang|pg Lang; Dave Free; Black Hippy; SZA; Baby Keem; ScHoolboy Q|Schoolboy Q; Jay Rock; Ab-Soul|Ab Soul; Dr. Dre|Dre; Aftermath Entertainment|Aftermath; Black Panther: The Album|Black Panther The Album|Black Panther soundtrack; Grammy Awards|Grammys|Grammy; Samuel L. Jackson|Uncle Sam; Serena Williams; Centennial High School|Centennial High; The Pop Out|The Pop Out: Ken & Friends|Pop Out; Grand National Tour; Overly Dedicated`,
+ r:`Whitney Alford; Anthony Tiffith|Top Dawg; The Big Steppers Tour|Big Steppers Tour; C4`},
+ gem:`Hub City Threat: Minor of the Year|Hub City Threat|Y.H.N.I.C.|YHNIC`},
 
 {id:'sport-pacers', q:"Name a Black Indiana Pacers legend", like:"Reggie Miller", people:true, t:{
  b:`Reggie Miller; Jermaine O'Neal|Jermaine ONeal; Paul George; Tyrese Haliburton; Mel Daniels`,
@@ -6411,11 +6410,13 @@ const DATA = [
  r:`Hood of Horror; The Beach Bum|Beach Bum; Mac & Devin Go to High School|Mac and Devin Go to High School; MP da Last Don; Urban Menace; Tha EastSidaz; Volcano High; The L.A. Riot Spectacular; Letter to the President; Arthur and the Revenge of Maltazard; Down for Life; Falling Up; Malice N Wonderland; High School 2; Unbelievable!!!!!; Coolaid: The Movie; Trouble; DOMINO: Battle of the Bones; Good Mourning; Brothers; Xavier: Renegade Angel; Utopia Falls`},
  gem:`Doggy Fizzle Televizzle`},
 
-{id:'carib-christmas', q:"Name a Caribbean Christmas tradition, food or drink", like:"sorrel", t:{
- b:`Sorrel; Black cake|Christmas cake|rum cake; Christmas ham|ham; Parang; Ponche de crème|Ponche de creme|Punch-a-crème`,
- s:`Junkanoo; Pastelles`,
- l:`Grand Market; Jonkonnu|John Canoe; Coquito; Lechón|Lechon; Arroz con gandules; Parrandas; Aguinaldos; Three Kings Day|Día de Reyes; Nochebuena; Pepperpot; Garlic pork; Jug jug|Jug-jug; Great cake; Christmas morning in Queen's Park|Queen's Park; Sweet bread; Kremas|Cremas; Réveillon|Reveillon; Pastel en hoja|Pasteles en hoja; Rice and gungo peas|gungo peas; Ginger beer; Pernil; Misa de Gallo|Midnight Mass`},
- gem:`Chanté Nwèl|Chante Nwel`},
+{id:'west', q:"Name a West Coast rapper", like:"Dr. Dre", t:{
+ b:`Dr. Dre|Dre; Tupac|2Pac|Tupac Shakur|Pac; Snoop Dogg|Snoop|Snoop Doggy Dogg; Kendrick Lamar|Kendrick; Ice Cube`,
+ s:`Eazy-E|Eazy E; N.W.A|NWA`,
+ l:`The Game|Game; Nipsey Hussle|Nipsey; Ice-T|Ice T; Too $hort|Too Short; E-40|E 40; Mac Dre; YG; Schoolboy Q|ScHoolboy Q; Ab-Soul; Jay Rock; Warren G; Nate Dogg; Kurupt; Daz Dillinger|Daz; Tha Dogg Pound|Dogg Pound; DJ Quik; MC Ren; Coolio; Xzibit; Tyga; Vince Staples; Tyler, the Creator|Tyler the Creator; Earl Sweatshirt; Mozzy; Roddy Ricch; Blueface; Saweetie; Kamaiyah; Drakeo the Ruler; Dom Kennedy; Westside Connection; Mack 10; WC; Digital Underground; MC Hammer|Hammer; Tone Lōc|Tone Loc; Ty Dolla $ign|Ty Dolla Sign; Anderson .Paak|Anderson Paak`,
+ r:`Cypress Hill; The Pharcyde|Pharcyde; Souls of Mischief; Hieroglyphics; Del the Funky Homosapien; Shock G|Humpty Hump; Spice 1; Mistah F.A.B.|Mistah FAB; Keak da Sneak; G-Eazy; Lil B; Murs; Jurassic 5; Dilated Peoples; Freestyle Fellowship; Rappin' 4-Tay|Rappin 4-Tay; Yukmouth; Luniz; Young MC; Kid Frost|Frost; Above the Law; Compton's Most Wanted; MC Eiht; The D.O.C.|DOC; Lady of Rage; Yo-Yo; 03 Greedo; Shoreline Mafia; Larry June; Suga Free; Problem`,
+ o:`Aceyalone; Myka 9; Kokane; Richie Rich; Dru Down; Seagram; King Tee; Mixmaster Spade; Arabian Prince; Sir Jinx; Glasses Malone; Ohgeesy; Domo Genesis`},
+ gem:`Toddy Tee`},
 
 {id:'album-isaachayes', q:"Name an Isaac Hayes album", like:"Hot Buttered Soul", t:{
  b:`Hot Buttered Soul; Shaft; Black Moses; The Isaac Hayes Movement`,
@@ -6675,11 +6676,12 @@ const DATA = [
  l:`Come Hell or High Water; April 4, 1968|April 4 1968; Know What I Mean?|Know What I Mean; The Black Presidency; Between God and Gangsta Rap; JAY-Z: Made in America|Jay-Z Made in America; Entertaining Race; Reflecting Black; Race Rules; Open Mike; Debating Race; Can You Hear Me Now?|Can You Hear Me Now; Pride; Why I Love Black Women`},
  gem:`Mercy, Mercy Me|Mercy Mercy Me`},
 
-{id:'media-church', q:"Name a movie or show centered on a Black church", like:"Greenleaf", t:{
- b:`Greenleaf; Amen; The Preacher's Wife|Preachers Wife; The Fighting Temptations|Fighting Temptations`,
- s:`The Soul Man|Soul Man; Saints & Sinners|Saints and Sinners`,
- l:`Honk for Jesus. Save Your Soul.|Honk for Jesus Save Your Soul; Black Nativity; Woman Thou Art Loosed; Pastor Brown; First Sunday; The Gospel|Gospel; Preachers of L.A.|Preachers of LA; Red Hook Summer; Go Tell It on the Mountain; The Amen Corner|Amen Corner; Joyful Noise; Preaching to the Choir; Preacher's Kid|Preachers Kid; Let the Church Say Amen; The Choir Director|Choir Director; Church Girl`},
- gem:`Say Amen, Somebody|Say Amen Somebody`},
+{id:'named-darryl', q:"Name a famous Black person named Darryl (or Darrell or Daryl)", like:"Darryl Strawberry", people:true, t:{
+ b:`Darryl Strawberry; Darryl Dawkins|Chocolate Thunder; Darrell Green; Darryl McDaniels|DMC`,
+ s:`Darryl Stingley; Daryl Mitchell`,
+ l:`Darrell Griffith; Darrell Walker; Darryl Jones; Darryl Pinckney; Darrell Armstrong; Darryl M. Bell|Darryl Bell; Darryl Talley; Darryl Hamilton; Darrell Arthur; Darrelle Revis; D.L. Hughley|Darryl Hughley`,
+ r:`Darryl Lewis; Darryl Grant`},
+ gem:`Darryl Hill`},
 
 {id:'sport-yankees', q:"Name a Black New York Yankees legend", like:"Derek Jeter", people:true, t:{
  b:`Derek Jeter; Reggie Jackson|Mr. October; CC Sabathia; Dave Winfield`,
@@ -6702,13 +6704,12 @@ const DATA = [
  r:`Dear Benjamin Banneker; Hold Fast to Dreams; Raven in a Dove House; With the Might of Angels; Peace Warriors; Fishing Day; Seven Candles for Kwanzaa`},
  gem:`Bill Pickett: Rodeo-Ridin' Cowboy|Bill Pickett`},
 
-{id:'movies', q:"Name a classic Black movie", like:"Friday", t:{
- b:`Friday; Coming to America; Boyz n the Hood|Boyz in the Hood|Boys in the Hood; Love & Basketball|Love and Basketball; Set It Off`,
- s:`Love Jones; The Color Purple|Color Purple`,
- l:`Menace II Society|Menace 2 Society; Waiting to Exhale; The Best Man|Best Man; Soul Food; Harlem Nights; House Party; Juice; Paid in Full; Baby Boy; Poetic Justice; Brown Sugar; Deliver Us from Eva; Two Can Play That Game; What's Love Got to Do with It|Whats Love Got to Do with It; Purple Rain; Krush Groove; Sparkle; Cooley High; Claudine; Car Wash; Uptown Saturday Night; Let's Do It Again|Lets Do It Again; Boomerang; Life; Bad Boys; Barbershop; Beauty Shop; Drumline; Stomp the Yard; ATL; The Wood|Wood; Higher Learning; Jason's Lyric|Jasons Lyric; New Jack City; Above the Rim; Belly; Dolemite|Dolemite Is My Name; Shaft; Super Fly|Superfly; Glory; Lady Sings the Blues; Mahogany; Hollywood Shuffle; I'm Gonna Git You Sucka|Im Gonna Git You Sucka; Don't Be a Menace to South Central While Drinking Your Juice in the Hood|Dont Be a Menace; Next Friday; Friday After Next; How Stella Got Her Groove Back; The Five Heartbeats|Five Heartbeats; Sister Act; The Preacher's Wife|Preachers Wife; Eve's Bayou|Eves Bayou; Moonlight; Get Out; Black Panther; Malcolm X; Do the Right Thing; Selma; 12 Years a Slave|Twelve Years a Slave; Hidden Figures; Ray; Dreamgirls; Fences; The Wiz|Wiz; Antwone Fisher; Crooklyn; School Daze; Dead Presidents; A Thin Line Between Love and Hate|Thin Line Between Love and Hate; Mo' Money|Mo Money; Sugar Hill; Hav Plenty; Disappearing Acts; Jumping the Broom; Think Like a Man; Girls Trip; The Best Man Holiday|Best Man Holiday; Hustle & Flow|Hustle and Flow; Akeelah and the Bee; Notorious; Straight Outta Compton; Creed; Sinners; One Night in Miami|One Night in Miami...; Judas and the Black Messiah; Ma Rainey's Black Bottom|Ma Raineys Black Bottom; Queen & Slim|Queen and Slim; Dope; Fruitvale Station; If Beale Street Could Talk; Just Mercy; The Harder They Fall|Harder They Fall; Coming 2 America; The Woman King|Woman King; American Fiction; Beyond the Lights`,
- r:`Daughters of the Dust; A Raisin in the Sun|Raisin in the Sun; Sounder; Carmen Jones; Stormy Weather; Cabin in the Sky; Guess Who's Coming to Dinner|Guess Whos Coming to Dinner; In the Heat of the Night; To Sir, with Love|To Sir with Love; Lilies of the Field; Buck and the Preacher; Cotton Comes to Harlem; Coffy; Foxy Brown; Cleopatra Jones; Blacula; The Mack; Black Caesar; Trouble Man; Which Way Is Up?|Which Way Is Up; Bustin' Loose|Bustin Loose; Stir Crazy; The Meteor Man|Meteor Man; Pariah; To Sleep with Anger; Paris Is Burning; Just Another Girl on the I.R.T.|Just Another Girl on the IRT; Chameleon Street; The Inkwell|Inkwell; Class Act`,
- o:`Sweet Sweetback's Baadasssss Song|Sweet Sweetback; Losing Ground; Ganja & Hess|Ganja and Hess; Nothing But a Man; The Spook Who Sat by the Door|Spook Who Sat by the Door; Bush Mama; Body and Soul; Within Our Gates; The Scar of Shame|Scar of Shame`},
- gem:`Killer of Sheep`},
+{id:'from-buffalo', q:"Name a famous Black person from Buffalo", like:"Rick James", people:true, t:{
+ b:`Rick James; Westside Gunn; Conway the Machine|Conway; Benny the Butcher; Brian McKnight`,
+ s:`Grover Washington Jr.|Grover Washington; Bob Lanier`,
+ l:`Stevie J.|Stevie J; Lucky Peterson; Dr. Lonnie Smith|Lonnie Smith; Darrell Banks; Armani Caesar; Che Noir; Charles Gayle; David Goggins; Greg Oden; Clifford Robinson; Jesse L. Martin|Jesse Martin; Beverly Johnson; Jessica White; Ruben Santiago-Hudson; Ishmael Reed`,
+ r:`Juini Booth; Corey Graham; Lazar Hayward; Trevor Ruffin; Loren Stokes; Damone Brown; Jordan Nwora`},
+ gem:`Lucille Clifton`},
 
 {id:'named-tyrone', q:"Name a famous Black person named Tyrone (or Tyronn)", like:"Tyronn Lue", people:true, t:{
  b:`Tyronn Lue; Muggsy Bogues|Tyrone Bogues; Tyrone Davis; Tyrone Hill`,
@@ -7249,12 +7250,12 @@ const DATA = [
  l:`Michael Cooper; Michael Jordan; Dennis Rodman; David Robinson; Alonzo Mourning; Metta World Peace|Ron Artest; Marcus Camby; Kevin Garnett; Tyson Chandler; Joakim Noah; Draymond Green; Marcus Smart; Jaren Jackson Jr.; Victor Wembanyama; Evan Mobley`},
  gem:`Sidney Moncrief`},
 
-{id:'hist-kwanzaa', q:"Name a Kwanzaa principle or symbol", like:"Umoja", t:{
- b:`Umoja (unity)|Umoja|unity; Kinara (candle holder)|Kinara|candle holder; Kujichagulia (self-determination)|Kujichagulia|self-determination; Imani (faith)|Imani|faith`,
- s:`Nia (purpose)|Nia|purpose; Kuumba (creativity)|Kuumba|creativity`,
- l:`Ujima (collective work and responsibility)|Ujima|collective work and responsibility; Ujamaa (cooperative economics)|Ujamaa|cooperative economics; Mishumaa Saba (seven candles)|Mishumaa Saba|seven candles|candles; Mkeka (mat)|Mkeka|mat; Mazao (crops)|Mazao|crops|fruit; Muhindi (corn)|Muhindi|corn; Zawadi (gifts)|Zawadi|gifts; Bendera (flag)|Bendera|red black and green flag; Karamu (feast)|Karamu|feast; Nguzo Saba (seven principles)|Nguzo Saba|seven principles; Habari Gani (greeting)|Habari Gani`,
- r:`Heri za Kwanzaa (Happy Kwanzaa)|Heri za Kwanzaa|Happy Kwanzaa; Siku ya Taamuli (day of meditation)|Siku ya Taamuli|day of meditation; Tambiko (libation)|Tambiko|libation`},
- gem:`Kikombe cha Umoja (unity cup)|Kikombe cha Umoja|unity cup`},
+{id:'song-common', q:"Name a Common song", like:"The Light", t:{
+ b:`The Light; Go!|Go; I Used to Love H.E.R.|I Used to Love Her; Glory; The Corner`,
+ s:`Come Close; Testify`,
+ l:`The 6th Sense|The Sixth Sense; Faithful; The People; Universal Mind Control; Retrospect for Life; Black America Again; Kingdom; Love of My Life (An Ode to Hip Hop)|Love of My Life; Letter to the Free; Drivin' Me Wild|Drivin Me Wild|Driving Me Wild; Blue Sky`,
+ r:`Chi-City|Chi City; Breaker 1/9|Breaker 19|Breaker One Nine; Reminding Me (Of Sef)|Reminding Me; Dooinit; Geto Heaven Part Two|Geto Heaven|Ghetto Heaven`},
+ gem:`Resurrection`},
 
 {id:'song-tracychapman', q:"Name a Tracy Chapman song", like:"Fast Car", t:{
  b:`Fast Car; Give Me One Reason; Talkin' 'bout a Revolution|Talkin Bout a Revolution|Talking About a Revolution; Baby Can I Hold You`,
@@ -7296,13 +7297,12 @@ const DATA = [
  l:`Dorothy Ashby; Vi Redd; Shirley Scott; Hazel Scott; Geri Allen; Cindy Blackman Santana|Cindy Blackman; Tia Fuller; Brandee Younger; Bobbi Humphrey; Regina Carter; Valaida Snow; Clora Bryant; Nubya Garcia; Patrice Rushen; Nicole Mitchell`},
  gem:`Melba Liston`},
 
-{id:'west', q:'Name a West Coast rapper', like:'Dr. Dre', t:{
- b:`Dr. Dre|Dre; Tupac|2Pac|Tupac Shakur|Pac; Snoop Dogg|Snoop|Snoop Doggy Dogg; Kendrick Lamar|Kendrick; Ice Cube`,
- s:`Eazy-E|Eazy E; N.W.A|NWA`,
- l:`The Game|Game; Nipsey Hussle|Nipsey; Ice-T|Ice T; Too $hort|Too Short; E-40|E 40; Mac Dre; YG; Schoolboy Q|ScHoolboy Q; Ab-Soul; Jay Rock; Warren G; Nate Dogg; Kurupt; Daz Dillinger|Daz; Tha Dogg Pound|Dogg Pound; DJ Quik; MC Ren; Coolio; Xzibit; Tyga; Vince Staples; Tyler, the Creator|Tyler the Creator; Earl Sweatshirt; Mozzy; Roddy Ricch; Blueface; Saweetie; Kamaiyah; Drakeo the Ruler; Dom Kennedy; Westside Connection; Mack 10; WC; Digital Underground; MC Hammer|Hammer; Tone Lōc|Tone Loc; Ty Dolla $ign|Ty Dolla Sign; Anderson .Paak|Anderson Paak`,
- r:`Cypress Hill; The Pharcyde|Pharcyde; Souls of Mischief; Hieroglyphics; Del the Funky Homosapien; Shock G|Humpty Hump; Spice 1; Mistah F.A.B.|Mistah FAB; Keak da Sneak; G-Eazy; Lil B; Murs; Jurassic 5; Dilated Peoples; Freestyle Fellowship; Rappin' 4-Tay|Rappin 4-Tay; Yukmouth; Luniz; Young MC; Kid Frost|Frost; Above the Law; Compton's Most Wanted; MC Eiht; The D.O.C.|DOC; Lady of Rage; Yo-Yo; 03 Greedo; Shoreline Mafia; Larry June; Suga Free; Problem`,
- o:`Aceyalone; Myka 9; Kokane; Richie Rich; Dru Down; Seagram; King Tee; Mixmaster Spade; Arabian Prince; Sir Jinx; Glasses Malone; Ohgeesy; Domo Genesis`},
- gem:`Toddy Tee`},
+{id:'album-curtis', q:"Name a Curtis Mayfield album", like:"Super Fly", t:{
+ b:`Super Fly|Superfly; Curtis; Roots; Back to the World`,
+ s:`Curtis/Live!|Curtis Live; Sweet Exorcist`,
+ l:`Got to Find a Way; Give, Get, Take and Have|Give Get Take and Have; Never Say You Can't Survive; Short Eyes; Do It All Night; Heartbeat; Something to Believe In; Love Is the Place; Honesty; Take It to the Streets; We Come in Peace with a Message of Love; New World Order; Curtis in Chicago; The Right Combination; The Return of Superfly|Return of Superfly`,
+ r:`Live in Europe; People Get Ready: Live at Ronnie Scott's|Live at Ronnie Scott's|Live at Ronnie Scotts; People Get Ready: The Curtis Mayfield Story|The Curtis Mayfield Story`},
+ gem:`There's No Place Like America Today`},
 
 {id:'song-guy', q:"Name a Guy song", like:"Groove Me", t:{
  b:`Groove Me; I Like; Let's Chill; Piece of My Love`,
@@ -20240,7 +20240,52 @@ const DATA = [
  s:`Things Fall Apart; Black on Both Sides`,
  l:`Back at One; I Am...|I Am; Nastradamus; Let There Be Eve...Ruff Ryders' First Lady|Let There Be Eve; ...And Then There Was X|And Then There Was X; Born Again; Venni Vetti Vecci; Vol. 3... Life and Times of S. Carter|Vol 3|Life and Times of S. Carter; Da Real World; Tha Block Is Hot|The Block Is Hot; 100% Ginuwine; On How Life Is; Where I Wanna Be; Blackout!|Blackout`,
  r:`Chyna Doll; Guerrilla Warfare; Amplified; Tha G-Code|The G-Code; No Limit Top Dogg`},
- gem:`Black Diamond`}
+ gem:`Black Diamond`},
+
+{id:'music-hits2005', q:"Name a hit song by a Black artist from 2005", like:"Candy Shop", t:{
+ b:`Candy Shop; We Belong Together; Hate It or Love It; Let Me Love You; Lose Control`,
+ s:`Soldier; Disco Inferno`,
+ l:`Oh; Like You; Let Me Hold You; Shake It Off; Pon de Replay; Caught Up; Lovers and Friends; Wait (The Whisper Song)|Wait|The Whisper Song; Girl; Cater 2 U|Cater to You; Switch; Ordinary People; Unpredictable; I'm Sprung|Im Sprung; Stay Fly; Just a Lil Bit; Window Shopper; How We Do; Play; U Don't Know Me|U Dont Know Me; Lonely; Belly Dancer (Bananza)|Belly Dancer|Bananza; Pimpin' All Over the World|Pimpin All Over the World; Truth Is; Bring Em Out|Bring 'Em Out`,
+ r:`So Seductive; Shake`},
+ gem:`Free Yourself`},
+
+{id:'media-movies2007', q:"Name a movie with a Black lead released in 2007", like:"Stomp the Yard", t:{
+ b:`Stomp the Yard; Why Did I Get Married?|Why Did I Get Married; Norbit; I Am Legend; American Gangster`,
+ s:`This Christmas; The Great Debaters|Great Debaters`,
+ l:`Daddy's Little Girls|Daddys Little Girls; Pride; Rush Hour 3; Are We Done Yet?|Are We Done Yet; Who's Your Caddy?|Whos Your Caddy; The Perfect Holiday|Perfect Holiday; Daddy Day Camp; Black Snake Moan; The Kingdom; Perfect Stranger; Things We Lost in the Fire; Resurrecting the Champ; Reign Over Me; The Bucket List|Bucket List`,
+ r:`Honeydripper; Feel the Noise`},
+ gem:`Talk to Me`},
+
+{id:'hist-1966', q:"Name something that happened in Black history in 1966", like:"Black Panther Party founded", t:{
+ b:`Black Panther Party founded|Black Panther Party|Black Panthers; First Kwanzaa|Kwanzaa created|Kwanzaa; Bill Russell becomes the first Black NBA head coach|Bill Russell coach|Bill Russell; Texas Western wins the NCAA title|Texas Western|Glory Road`,
+ s:`Edward Brooke elected to the Senate|Edward Brooke; Robert Weaver joins the Cabinet|Robert C. Weaver|Robert Weaver|HUD secretary`,
+ l:`Black Power slogan|Black Power|Stokely Carmichael; March Against Fear|Meredith March; Star Trek debuts with Uhura|Uhura|Nichelle Nichols; Frank Robinson wins the Triple Crown|Frank Robinson|Triple Crown; Constance Baker Motley becomes a federal judge|Constance Baker Motley; Barbara Jordan elected to the Texas Senate|Barbara Jordan; Supreme Court orders Julian Bond seated|Bond v. Floyd|Julian Bond; When a Man Loves a Woman hits No. 1|When a Man Loves a Woman|Percy Sledge; Reach Out I'll Be There|Reach Out Ill Be There|Four Tops; You Can't Hurry Love|You Cant Hurry Love|The Supremes|Supremes; Ain't Too Proud to Beg|Aint Too Proud to Beg|The Temptations|Temptations; It's a Man's Man's Man's World|Its a Mans Mans Mans World|James Brown; River Deep - Mountain High|River Deep Mountain High|Tina Turner; Mission: Impossible debuts with Greg Morris|Greg Morris|Mission Impossible; Huey P. Newton and Bobby Seale|Huey Newton|Bobby Seale|Ten-Point Program`},
+ gem:`Emmett Ashford becomes MLB's first Black umpire|Emmett Ashford|first Black umpire|first Black MLB umpire`},
+
+{id:'people-siblings', q:"Name a famous set of Black siblings (not athletes)", like:"Beyoncé and Solange", t:{
+ b:`Beyoncé and Solange|Beyonce and Solange|Knowles sisters|Solange; The Wayans brothers|Wayans|Wayans family|Keenen Ivory Wayans|Damon Wayans|Marlon Wayans|Shawn Wayans; The Jacksons|Jackson family|Jackson 5|Michael and Janet Jackson|Janet Jackson; Tia and Tamera Mowry|Mowry twins|Tia Mowry|Tamera Mowry`,
+ s:`The Isley Brothers|Isley Brothers; The Pointer Sisters|Pointer Sisters`,
+ l:`The Clark Sisters|Clark Sisters; The Winans|Winans|BeBe and CeCe Winans|BeBe & CeCe Winans; Phylicia Rashad and Debbie Allen|Debbie Allen|Phylicia Rashad; The Braxtons|Braxton sisters|Toni Braxton|Tamar Braxton; Sister Sledge; DeBarge; The Staple Singers|Staple Singers|Mavis Staples; The Hughes Brothers|Hughes brothers|Allen and Albert Hughes; The Hudlin brothers|Hudlin brothers|Reginald Hudlin|Warrington Hudlin; The Marsalis brothers|Marsalis family|Wynton Marsalis|Branford Marsalis; Jaden and Willow Smith|Willow Smith|Jaden Smith; Chloe x Halle|Chloe and Halle|Chloe Bailey|Halle Bailey; Mary Mary|Erica and Tina Campbell; The Neville Brothers|Neville Brothers; The Nicholas Brothers|Nicholas Brothers; K-Ci & JoJo|K-Ci and JoJo|KC and JoJo`},
+ gem:`The Delany sisters|Delany sisters|Sadie and Bessie Delany`},
+
+{id:'media-christmasmovies', q:"Name a Christmas movie with a Black lead or mostly Black cast", like:"This Christmas", t:{
+ b:`This Christmas; The Best Man Holiday|Best Man Holiday; Almost Christmas; The Preacher's Wife|Preachers Wife; Friday After Next`,
+ s:`Last Holiday; A Madea Christmas|Madea Christmas|Tyler Perry's A Madea Christmas`,
+ l:`Jingle Jangle: A Christmas Journey|Jingle Jangle; The Perfect Holiday|Perfect Holiday; Holiday Rush; Candy Cane Lane; Merry Liddle Christmas; Merry Liddle Christmas Wedding; Merry Liddle Christmas Baby; Trading Places; The Holiday Calendar|Holiday Calendar`,
+ r:`The Kid Who Loved Christmas`},
+ gem:`Black Nativity`},
+
+{id:'sport-draft2004', q:"Name a Black player picked in the 2004 NBA Draft", like:"Dwight Howard", people:true, t:{
+ b:`Dwight Howard; Andre Iguodala|Iggy; Josh Smith; J.R. Smith|JR Smith; Al Jefferson`,
+ s:`Ben Gordon; Emeka Okafor`,
+ l:`Shaun Livingston; Devin Harris; Josh Childress; Luol Deng; Jameer Nelson; Delonte West; Tony Allen; Kevin Martin; Sebastian Telfair; Dorell Wright; Kirk Snyder; Chris Duhon; David Harrison; Royal Ivey`},
+ gem:`Trevor Ariza`},
+
+{id:'life-skatingrink', q:"Name something you'd see or hear at the roller skating rink", like:"couples skate", t:{
+ b:`Couples skate|couple skate|couples only; Rental skates|roller skates|skates; The DJ|DJ; Snack bar|concession stand; Disco ball|disco lights`,
+ s:`Limbo; Skating backwards|backwards skating`,
+ l:`Holding the wall|hugging the wall|the wall; Falling|falling down; Birthday party|birthday parties; Adult night|adult skate; Skate trains|trains|skating train; Hokey Pokey; Nachos; Pizza; Arcade games|arcade; Lockers; Skate guard|floor guard|rink guard; Cupid Shuffle; Electric Slide; Jam skating; Shuffle skating|shuffle`},
+ gem:`JB skating|JB style|JB`}
 ];
 
 </script>
