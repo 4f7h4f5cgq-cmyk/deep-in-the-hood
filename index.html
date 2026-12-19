@@ -21057,6 +21057,7 @@ const Street = (() => {
 // ---------- game ----------
 const S = {mode: 'idle', phase: 'title', day: dayNumber(), prompts: [], round: 0, results: [], score: 0, tries: []};
 let timerRaf = 0, deadline = 0, countdownTimer = 0, nextGuard = 0;
+let roundEnds = 0; // wall-clock end of the active question, saved so a reload resumes it with the time it had left
 const RING_LEN = 2 * Math.PI * 20;
 $('#ringProg').style.strokeDasharray = RING_LEN;
 
@@ -21100,19 +21101,27 @@ function titleScreen() {
   $('#hudRound').textContent = 'At the bus stop';
   $('#dayLbl').textContent = `Day #${S.day}`;
   const saved = store.get(dayKey(S.day));
-  $('#startBtn').textContent = saved && saved.done ? "▶ See today's run" : saved && saved.results && saved.results.length ? "▶ Finish today's run" : '▶ Hit the block';
+  const begun = saved && ((saved.results && saved.results.length) || saved.current != null);
+  $('#startBtn').textContent = saved && saved.done ? "▶ See today's run" : begun ? "▶ Resume today's run" : '▶ Hit the block';
 }
 
 function startDaily() {
   const saved = store.get(dayKey(S.day)) || {results: [], current: null, done: false};
-  S.mode = 'daily'; S.prompts = dailyPrompts(S.day); S.results = saved.results || [];
-  if (saved.current != null) while (S.results.length <= saved.current && S.results.length < ROUNDS) {
-    const p = S.prompts[S.results.length]; S.results.push({id: p.id, input: '', name: null, tier: null, pts: 0, left: true});
-  }
+  S.mode = 'daily'; S.prompts = dailyPrompts(S.day); S.results = (saved.results || []).slice(0, ROUNDS);
   S.score = S.results.reduce((a, r) => a + r.pts, 0); S.round = S.results.length; setScore();
   Street.jump(S.score * FT_PER_PT);
-  saveDaily();
-  if (S.round >= ROUNDS) showEnd(); else showPrompt();
+  if (S.round >= ROUNDS) { saveDaily(); showEnd(); return; }
+  // A question was open when the page went away. Its clock kept running on the saved wall-clock end:
+  // with time left, showPrompt reopens it with only that time. Once it has run out (or the save is
+  // from before ends were kept), it scores zero once, and the result card says why before the next one.
+  if (saved.current === S.round && !(saved.expires > Date.now() + 500)) {
+    const p = S.prompts[S.round], tries = Array.isArray(saved.tries) ? saved.tries : [];
+    S.results.push({id: p.id, input: tries[tries.length - 1] || '', name: null, tier: null, pts: 0, tries: tries.length, left: true});
+    saveDaily(null);
+    showResult(p, S.results[S.round]);
+    return;
+  }
+  showPrompt();
 }
 function startPractice() {
   S.mode = 'practice'; S.prompts = practicePrompts(); S.results = []; S.score = 0; S.round = 0; setScore(true);
@@ -21120,7 +21129,8 @@ function startPractice() {
 }
 function saveDaily(current = null) {
   if (S.mode !== 'daily') return;
-  store.set(dayKey(S.day), {results: S.results, current, done: S.results.length >= ROUNDS});
+  const open = current != null;
+  store.set(dayKey(S.day), {results: S.results, current, expires: open ? roundEnds : null, tries: open ? S.tries : [], done: S.results.length >= ROUNDS});
 }
 
 function showPrompt() {
@@ -21129,12 +21139,19 @@ function showPrompt() {
   $('#qnum').textContent = `Question ${S.round + 1} of ${ROUNDS}`;
   $('#qtext').textContent = promptText(p);
   $('#hudRound').textContent = S.mode === 'practice' ? `Practice · ${S.round + 1} of ${ROUNDS}` : `Question ${S.round + 1} of ${ROUNDS}`;
-  S.tries = []; $('#triesBox').textContent = ''; setHint();
+  // Reopening the daily question that was open before a reload: same end time, same crossed-off guesses.
+  const prev = S.mode === 'daily' ? store.get(dayKey(S.day)) : null;
+  const resume = prev && prev.current === S.round && prev.expires > 0;
+  roundEnds = resume ? prev.expires : Date.now() + ROUND_SECONDS * 1000;
+  S.tries = resume && Array.isArray(prev.tries) ? prev.tries.slice() : [];
+  const box = $('#triesBox'); box.textContent = '';
+  for (const t of S.tries.slice(-6)) { const chip = document.createElement('span'); chip.textContent = t; box.append(chip); }
+  setHint(resume ? 'Picked up where you left off. The clock kept running.' : '', true);
   setCards('prompt'); setBar('play'); renderDots(); replay($('#promptCard'), 'pop');
   const input = $('#answer'); input.value = ''; input.disabled = false; $('#goBtn').disabled = false;
   try { input.focus({preventScroll: true}); } catch (e) {}
   saveDaily(S.round);
-  deadline = performance.now() + ROUND_SECONDS * 1000;
+  deadline = performance.now() + Math.max(0, Math.min(ROUND_SECONDS * 1000, roundEnds - Date.now()));
   cancelAnimationFrame(timerRaf); tickTimer();
 }
 function tickTimer() {
@@ -21147,7 +21164,7 @@ function tickTimer() {
 }
 
 const HINT = '▶ rarer answers take you deeper ▶';
-function setHint(msg) { const h = $('#qhint'); h.textContent = msg || HINT; h.classList.toggle('bad', !!msg); }
+function setHint(msg, note) { const h = $('#qhint'); h.textContent = msg || HINT; h.classList.toggle('bad', !!msg && !note); }
 const tried = (input) => S.tries.some((t) => keyOf(t) === keyOf(input));
 
 // Answers that aren't on the list don't end the round: they get crossed off and the clock keeps running.
@@ -21176,7 +21193,7 @@ function nope(input) {
   if (ambiguous(S.prompts[S.round], input)) { replay(el, 'nope'); setHint(`More than one “${input}” is on the list. Add a first or last name.`); return; }
   el.value = ''; replay(el, 'nope');
   if (tried(input)) { setHint(`Already tried “${input}”. Keep going.`); return; }
-  S.tries.push(input);
+  S.tries.push(input); saveDaily(S.round);
   const box = $('#triesBox'), chip = document.createElement('span'); chip.textContent = input; box.append(chip);
   while (box.children.length > 6) box.firstChild.remove();
   setHint(`“${input}” isn't on the list. Keep guessing!`);
@@ -21193,7 +21210,7 @@ function showResult(p, r) {
   $('#rPts').innerHTML = `<b>+${r.pts} PTS</b>${r.pts ? ` · walked ${(r.pts * FT_PER_PT).toLocaleString()} ft deeper` : ''}`;
   const n = r.tries || 0;
   $('#rSub').textContent = T ? (n > 1 ? `${T.blurb} Landed on guess #${n}.` : T.blurb)
-    : r.left ? 'Left the block mid-question.'
+    : r.left ? 'Time ran out while you were away from the page.'
     : n > 1 ? `None of your ${n} guesses made the list before the clock ran out.`
     : n === 1 ? "That one wasn't on the list, and the clock ran out." : 'The clock beat you to it.';
   $('#rMost').textContent = mostSaid(p);
