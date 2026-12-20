@@ -3417,7 +3417,7 @@ const DATA = [
 {id:'stars-terrencehoward', q:"Name a movie or show starring Terrence Howard", like:"Empire", t:{
  b:`Hustle & Flow|Hustle and Flow; Empire; Crash; Iron Man`,
  s:`The Best Man|Best Man; Ray`,
- l:`Dead Presidents; Mr. Holland's Opus|Mr Hollands Opus; The Brady Bunch Movie|Brady Bunch Movie; Big Momma's House|Big Mommas House; Get Rich or Die Tryin'|Get Rich or Die Tryin; Four Brothers; Pride; The Brave One|Brave One; Prisoners; The Butler|Lee Daniels' The Butler; Red Tails; The Princess and the Frog|Princess and the Frog; Law & Order: LA|Law and Order LA`,
+ l:`Dead Presidents; Mr. Holland's Opus|Mr Hollands Opus; Big Momma's House|Big Mommas House; Get Rich or Die Tryin'|Get Rich or Die Tryin; Four Brothers; Pride; The Brave One|Brave One; Prisoners; The Butler|Lee Daniels' The Butler; Red Tails; The Princess and the Frog|Princess and the Frog; Law & Order: LA|Law and Order LA`,
  r:`Lackawanna Blues; Winnie Mandela; Wayward Pines; Hart's War|Harts War`},
  gem:`The Jacksons: An American Dream|The Jacksons An American Dream`},
 
@@ -3440,11 +3440,12 @@ const DATA = [
  l:`Gary Clark; Charley Taylor; Santana Moss; LaVar Arrington; Terry McLaurin|Scary Terry; Chase Young; Montez Sweat; Jonathan Allen; Daron Payne; Brian Mitchell; Ken Houston; Dexter Manley; Charles Mann; Ricky Ervins; Ernest Byner; Trent Williams; Chris Samuels; Fred Smoot; London Fletcher; Brian Robinson Jr.; Darryl Grant`},
  gem:`Bobby Mitchell`},
 
-{id:'chars-familyreunion', q:"Name a character from Family Reunion, the Netflix sitcom", like:"M'Dear", t:{
- b:`M'Dear|MDear|Amelia Louise McKellan; Cocoa McKellan|Cocoa; Moz McKellan|Moz; Jade McKellan|Jade`,
- s:`Shaka McKellan|Shaka; Mazzi McKellan|Mazzi; Ami McKellan|Ami; Jebediah McKellan|Jebediah`,
- l:`Daniel; Ava; Genevieve; Principal Glass; Mikayla; Maybelle; Elvis; Renee; Tyson; Skye McKellan|Skye; Aunt Dot; Aunt Maureen; Miss Karen; Mr. Dean; Dr. Turner; Joyce; Vic; Brother Davis; Grace`},
- gem:`Barron`},
+{id:'music-placesongs', q:"Name a song by a Black artist with a city or state in the title", like:"Georgia on My Mind", t:{
+ b:`Georgia on My Mind; Midnight Train to Georgia; California Love; Rainy Night in Georgia`,
+ s:`Empire State of Mind; Mississippi Goddam`,
+ l:`Kansas City; Memphis, Tennessee|Memphis Tennessee; Walking to New Orleans; Harlem Shuffle; Tennessee; Straight Outta Compton; Going Back to Cali; Welcome to Atlanta; Miami; St. Louis Blues|Saint Louis Blues; N.Y. State of Mind|NY State of Mind|New York State of Mind; Do You Know What It Means to Miss New Orleans`,
+ r:`Harlem; Alabama; Memphis Blues|The Memphis Blues; Brooklyn Zoo`},
+ gem:`Harlem Air Shaft`},
 
 {id:'dir-singleton', q:"Name a movie or show directed by John Singleton", like:"Boyz n the Hood", t:{
  b:`Boyz n the Hood|Boyz in the Hood|Boys n the Hood; Poetic Justice; Baby Boy; 2 Fast 2 Furious|Two Fast Two Furious`,
@@ -3454,12 +3455,12 @@ const DATA = [
  o:`L.A. Burning: The Riots 25 Years Later|LA Burning; 30 for 30`},
  gem:`Rosewood`},
 
-{id:'chars-barbershop', q:"Name a character from the Barbershop movies", like:"Calvin Palmer", t:{
- b:`Calvin Palmer|Calvin; Eddie; Terri Jones|Terri; Ricky Nash|Ricky`,
- s:`Isaac Rosenberg|Isaac; Jimmy James|Jimmy`,
- l:`J.D.; Lester Wallace|Lester; Jennifer Palmer|Jennifer; Gina Norris|Gina; Rashad; Draya; Angie; One-Stop|One Stop; Jerrod; Bree; Jalen Palmer|Jalen`,
- r:`Raja; Yummy; Dante; Quentin Leroux|Quentin; Checkers Fred`},
- gem:`Dinka`},
+{id:'album-mj', q:"Name a Michael Jackson album", like:"Thriller", t:{
+ b:`Thriller; Off the Wall; Bad; Dangerous`,
+ s:`HIStory|History; Invincible`,
+ l:`Ben; Music & Me|Music and Me; Forever, Michael|Forever Michael; Blood on the Dance Floor; Xscape; Michael; Number Ones; Farewell My Summer Love; Michael Jackson's This Is It|This Is It; Scream; The Essential Michael Jackson`,
+ r:`Immortal; The Best of Michael Jackson; One Day in Your Life; The Ultimate Collection; Thriller 25|Thriller 25th Anniversary Edition; Bad 25|Bad 25th Anniversary Edition`},
+ gem:`Got to Be There`},
 
 {id:'from-newark', q:"Name a famous Black person from Newark", like:"Whitney Houston", people:true, t:{
  b:`Whitney Houston; Queen Latifah; Shaquille O'Neal|Shaq; Sarah Vaughan`,
@@ -4033,24 +4034,25 @@ const DATA = [
  r:`Talkboy; Doodle Bear; Pound Puppies; Lazer Tag|Laser Tag; Simon; Skip-It|Skip It; Moon shoes; Polly Pocket; Treasure Trolls|troll dolls`},
  gem:`Shani doll|Shani`},
 
-{id:'alum-benedict', q:"Name a famous Benedict College alum", like:"LeRoy Walker", people:true, t:{
- b:`LeRoy Walker|Leroy Walker; Modjeska Simkins; Paul Benjamin`,
- s:`Chino Smith; Walt Simon`,
- l:`Waliyy Dixon; Kris Bruton; Bennie Lewis; James Maxie Ponder|James Ponder; Charles Purce; Mary Rice Phelps; Sanco Rembert; Harold Stevens`},
- gem:`Annie Greene Nelson`},
+{id:'music-hits1988', q:"Name a hit song by a Black artist from 1988", like:"Man in the Mirror", t:{
+ b:`Man in the Mirror; Fast Car; Don't Be Cruel|Dont Be Cruel; It Takes Two; Push It`,
+ s:`Don't Worry, Be Happy|Dont Worry Be Happy; My Prerogative`,
+ l:`Dirty Diana; Smooth Criminal; The Way You Make Me Feel; Another Part of Me; Where Do Broken Hearts Go; So Emotional; Love Will Save the Day; Get Outta My Dreams, Get into My Car|Get Outta My Dreams; Wishing Well; Sign Your Name; Parents Just Don't Understand|Parents Just Dont Understand; Wild Wild West; Going Back to Cali; Nite and Day|Night and Day; Mercedes Boy; Giving You the Best That I Got; Just Got Paid; I Want Her; Make It Last Forever; Da Butt; If It Isn't Love|If It Isnt Love; The Way You Love Me; Pink Cadillac; Paradise; Don't Believe the Hype|Dont Believe the Hype; Nightmare on My Street`,
+ r:`Fishnet; Joy; Nice 'n' Slow|Nice and Slow; Strictly Business; Shake Your Thang; Ooo La La La; You Will Know`},
+ gem:`Two Occasions`},
 
-{id:'media-lemmonsactors', q:"Name a Black actor who appeared in a Kasi Lemmons movie", like:"Samuel L. Jackson", people:true, t:{
- b:`Samuel L. Jackson|Samuel L Jackson; Cynthia Erivo; Jurnee Smollett; Naomi Ackie`,
- s:`Don Cheadle; Lynn Whitfield`,
- l:`Debbi Morgan; Meagan Good; Diahann Carroll; Vondie Curtis-Hall; Lisa Nicole Carson; Roger Guenveur Smith; Chiwetel Ejiofor; Taraji P. Henson|Taraji; Leslie Odom Jr.; Janelle Monáe|Janelle Monae; Clarke Peters; Forest Whitaker; Angela Bassett; Jennifer Hudson; Jacob Latimore; Tyrese Gibson|Tyrese; Mary J. Blige|Mary J Blige; Ashton Sanders; Tamara Tunie`},
- gem:`Nas`},
+{id:'media-movies2009', q:"Name a movie with a Black lead released in 2009", like:"Precious", t:{
+ b:`Precious|Precious: Based on the Novel Push by Sapphire; Notorious; The Princess and the Frog|Princess and the Frog; Obsessed`,
+ s:`Madea Goes to Jail|Tyler Perry's Madea Goes to Jail; I Can Do Bad All by Myself|I Can Do Bad All By Myself`,
+ l:`Good Hair; Invictus; The Taking of Pelham 123|The Taking of Pelham 1 2 3|Taking of Pelham 123; Law Abiding Citizen; The Soloist|Soloist; Michael Jackson's This Is It|This Is It; Not Easily Broken; Imagine That; Black Dynamite; Next Day Air; Dance Flick; More Than a Game; Janky Promoters|The Janky Promoters`},
+ gem:`Medicine for Melancholy`},
 
-{id:'africa-cameroonfood', q:"Name a Cameroonian dish", like:"ndolé", t:{
- b:`Ndolé|ndole; Achu soup|achu|yellow soup; Eru; Poulet DG|chicken DG; Puff-puff|puff puff|beignets`,
- s:`Koki|koki beans; Okok`,
- l:`Mbongo tchobi|mbongo; Sanga; Kati kati; Soya|suya; Ekwang; Miondo|baton de manioc|bobolo; Corn chaff; Bitterleaf soup|bitter leaf soup; Fufu and eru|fufu; Jollof rice|jollof; Sese plantains|sese`,
- r:`Mbanga soup|palm nut soup; Pepper soup; Water fufu; Kondre`},
- gem:`Kwacoco bible|kwacoco`},
+{id:'sport-nbala', q:"Name an NBA player who grew up in or around Los Angeles", like:"Russell Westbrook", people:true, t:{
+ b:`Russell Westbrook|Westbrook; James Harden|Harden; Paul Pierce|Pierce; DeMar DeRozan|DeRozan`,
+ s:`Paul George; Kawhi Leonard|Kawhi`,
+ l:`Baron Davis; Klay Thompson; Reggie Miller; Lonzo Ball; LaMelo Ball; Jrue Holiday; Gilbert Arenas; Tyson Chandler; Tayshaun Prince; Brandon Jennings; Arron Afflalo; Trevor Ariza; Dennis Johnson|DJ; Byron Scott; Michael Cooper; Nick Young|Swaggy P`,
+ r:`Amir Johnson; Ed O'Bannon|Ed OBannon`},
+ gem:`Marques Johnson`},
 
 {id:'from-indianapolis', q:"Name a famous Black person from Indianapolis", like:"Babyface", people:true, t:{
  b:`Babyface|Kenneth "Babyface" Edmonds|Kenneth Edmonds; Oscar Robertson; Wes Montgomery; Freddie Hubbard`,
@@ -4065,12 +4067,12 @@ const DATA = [
  l:`Makonde carving; Tingatinga painting|Tingatinga; Nok terracotta|Nok sculptures; Ife bronze heads|Ife heads; Dogon masks; Chiwara|Chi Wara; Kuba cloth; Pottery; Akuaba dolls|akuaba; Adinkra stamping|Adinkra cloth; Ashanti stools|Golden Stool|stools; Lost-wax casting|bronze casting; Shona sculpture|soapstone carving; Calabash carving|gourd carving; Aso oke weaving; Ethiopian icon painting; Batik; Leatherwork; Goldsmithing|Akan goldweights|goldweights`},
  gem:`Ndebele house painting|Ndebele painting|Ndebele murals`},
 
-{id:'stars-isiahwhitlock', q:"Name a movie or show starring Isiah Whitlock Jr.", like:"The Wire", t:{
- b:`The Wire|Wire; Veep; BlacKkKlansman|Blackkklansman; Da 5 Bloods|Da Five Bloods`,
- s:`Your Honor; Cars 3; Chi-Raq|Chiraq; She Hate Me; Atlanta`,
- l:`25th Hour; Goodfellas; Enchanted; Cadillac Records; Cedar Rapids; Red Hook Summer; Pete's Dragon|Petes Dragon; CHiPs|CHIPS; Lightyear; Cocaine Bear; I Care a Lot; 1408; Gremlins 2: The New Batch|Gremlins 2; Pieces of April; The Angriest Man in Brooklyn|Angriest Man in Brooklyn; Detachment; Thanks for Sharing; Europa Report; Law & Order|Law and Order; Law & Order: Special Victims Unit|Law and Order SVU|SVU; Chappelle's Show|Chappelles Show; Smash; The Mist|Mist; The Good Cop|Good Cop; The Residence|Residence; Meet the Browns`,
- r:`The Spanish Prisoner|Spanish Prisoner; Jump Tomorrow; Kettle of Fish; Gun Hill Road; Why Stop Now; Not Fade Away; Newlyweeds; Home; 23 Blast; Person to Person; All Square; Corporate Animals; Lost Holiday; Lying and Stealing; Run with the Hunted; The Lost Husband|Lost Husband; Cagney & Lacey|Cagney and Lacey; As the World Turns; Law & Order: Criminal Intent|Law and Order Criminal Intent; Rubicon; Lucky 7; The Kings of Napa|Kings of Napa; Hoppers`},
- gem:`History of Swear Words`},
+{id:'music-albums2001', q:"Name an album by a Black artist released in 2001", like:"The Blueprint", t:{
+ b:`The Blueprint|Blueprint; Songs in A Minor|Songs in a Minor; Survivor; Aaliyah`,
+ s:`8701; No More Drama`,
+ l:`Invincible; All for You; Pain Is Love; Stillmatic; Miss E... So Addictive|So Addictive; Word of Mouf; Ghetto Fabolous; Ghetto Love; Now; Scorpion; The Great Depression|Great Depression; Glitter; Kiss tha Game Goodbye|Kiss the Game Goodbye; Superhero; Experience: Jill Scott 826+|Experience Jill Scott; Big Boi and Dre Present... OutKast|Big Boi and Dre Present; Tarantula; Faithfully; The Life`,
+ r:`1st Born Second|First Born Second; Force of Nature; Infamy; Diary of a Sinner: 1st Entry|Diary of a Sinner`},
+ gem:`Acoustic Soul`},
 
 {id:'chars-stillhateschris', q:"Name a character from Everybody Still Hates Chris", like:"Rochelle", t:{
  b:`Chris; Julius; Rochelle; Drew; Tonya`,
@@ -6626,12 +6628,11 @@ const DATA = [
  r:`Edward Rose; Moses "Black" Harris|Moses Harris; George Bonga; Alvin Coffey`},
  gem:`Barbara Hillary`},
 
-{id:'music-placesongs', q:"Name a song by a Black artist with a city or state in the title", like:"Georgia on My Mind", t:{
- b:`Georgia on My Mind; Midnight Train to Georgia; California Love; Rainy Night in Georgia`,
- s:`Empire State of Mind; Mississippi Goddam`,
- l:`Kansas City; Memphis, Tennessee|Memphis Tennessee; Walking to New Orleans; Harlem Shuffle; Tennessee; Straight Outta Compton; Going Back to Cali; Welcome to Atlanta; Miami; St. Louis Blues|Saint Louis Blues; N.Y. State of Mind|NY State of Mind|New York State of Mind; Do You Know What It Means to Miss New Orleans`,
- r:`Harlem; Alabama; Memphis Blues|The Memphis Blues; Brooklyn Zoo`},
- gem:`Harlem Air Shaft`},
+{id:'chars-familyreunion', q:"Name a character from Family Reunion, the Netflix sitcom", like:"M'Dear", t:{
+ b:`M'Dear|MDear|Amelia Louise McKellan; Cocoa McKellan|Cocoa; Moz McKellan|Moz; Jade McKellan|Jade`,
+ s:`Shaka McKellan|Shaka; Mazzi McKellan|Mazzi; Ami McKellan|Ami; Jebediah McKellan|Jebediah`,
+ l:`Daniel; Ava; Genevieve; Principal Glass; Mikayla; Maybelle; Elvis; Renee; Tyson; Skye McKellan|Skye; Aunt Dot; Aunt Maureen; Miss Karen; Mr. Dean; Dr. Turner; Joyce; Vic; Brother Davis; Grace`},
+ gem:`Barron`},
 
 {id:'carib-cricket', q:"Name a West Indies cricket legend", like:"Brian Lara", people:true, t:{
  b:`Brian Lara; Viv Richards|Sir Viv|Vivian Richards; Chris Gayle; Garfield Sobers|Gary Sobers|Sir Garfield Sobers`,
@@ -6887,12 +6888,12 @@ const DATA = [
  r:`Mark Ingram II; Mark Collins; Mark Blount; Mark Bryant; Marc Jackson`},
  gem:`Marc Hannah`},
 
-{id:'album-mj', q:"Name a Michael Jackson album", like:"Thriller", t:{
- b:`Thriller; Off the Wall; Bad; Dangerous`,
- s:`HIStory|History; Invincible`,
- l:`Ben; Music & Me|Music and Me; Forever, Michael|Forever Michael; Blood on the Dance Floor; Xscape; Michael; Number Ones; Farewell My Summer Love; Michael Jackson's This Is It|This Is It; Scream; The Essential Michael Jackson`,
- r:`Immortal; The Best of Michael Jackson; One Day in Your Life; The Ultimate Collection; Thriller 25|Thriller 25th Anniversary Edition; Bad 25|Bad 25th Anniversary Edition`},
- gem:`Got to Be There`},
+{id:'chars-barbershop', q:"Name a character from the Barbershop movies", like:"Calvin Palmer", t:{
+ b:`Calvin Palmer|Calvin; Eddie; Terri Jones|Terri; Ricky Nash|Ricky`,
+ s:`Isaac Rosenberg|Isaac; Jimmy James|Jimmy`,
+ l:`J.D.; Lester Wallace|Lester; Jennifer Palmer|Jennifer; Gina Norris|Gina; Rashad; Draya; Angie; One-Stop|One Stop; Jerrod; Bree; Jalen Palmer|Jalen`,
+ r:`Raja; Yummy; Dante; Quentin Leroux|Quentin; Checkers Fred`},
+ gem:`Dinka`},
 
 {id:'hist-greensboro', q:"Name someone or something tied to the 1960 Greensboro sit-ins", like:"Woolworth", t:{
  b:`Woolworth|Woolworth's|F.W. Woolworth; Greensboro Four; February 1, 1960|1960; Lunch counter; North Carolina A&T|NC A&T|A&T`,
@@ -16432,12 +16433,11 @@ const DATA = [
  r:`The Penthouse|Penthouse; Beverly Hills Madam; Foreign Student; A Face to Die For|Face to Die For; Michael Jordan: An American Hero; Flip the Script; Gully; Angel Street; Courthouse; Sparks; Me and the Boys; The Bold and the Beautiful|Bold and the Beautiful; Twisted; The Fix|Fix; Malibu Dan the Family Man; Step Up: High Water|Step Up High Water`},
  gem:`The Women of Brewster Place|Women of Brewster Place`},
 
-{id:'media-abc', q:"Name an ABC show with a Black lead or star", like:"Family Matters", t:{
- b:`Family Matters; black-ish|Blackish|Black ish; Abbott Elementary; Hangin' with Mr. Cooper|Hangin with Mr Cooper; My Wife and Kids`,
- s:`Scandal; Roots`,
- l:`How to Get Away with Murder; Grey's Anatomy|Greys Anatomy; Sister, Sister|Sister Sister; Benson; What's Happening!!|Whats Happening; The Hughleys|Hughleys; Webster; mixed-ish|Mixedish|Mixed ish; The Wonder Years|Wonder Years; Me and the Boys; On Our Own; Gideon's Crossing|Gideons Crossing; Lost`,
- r:`Thea; Mr. T and Tina|Mr T and Tina; The Jackson 5ive|Jackson 5ive|Jackson Five; Roots: The Next Generations|Roots The Next Generations; The Women of Brewster Place|Women of Brewster Place; Station 19; The Rookie|Rookie`},
- gem:`Get Christie Love!|Get Christie Love`},
+{id:'gen-laurynhill', q:"Name something tied to Lauryn Hill (not a song)", like:"The Fugees", t:{
+ b:`The Fugees|Fugees; The Miseducation of Lauryn Hill|Miseducation; Sister Act 2|Sister Act 2: Back in the Habit; Wyclef Jean|Wyclef`,
+ s:`Pras|Pras Michel; The Score`,
+ l:`New Jersey; South Orange; Columbia High School; Rita Watson; Grammys|Grammy Awards; Album of the Year; Best New Artist; Five Grammys in one night|Five Grammys; MTV Unplugged No. 2.0|MTV Unplugged; Refugee Camp Youth Project|Refugee Camp; Zion Marley|Zion; Rohan Marley; Selah Marley; L Boogie|L-Boogie; Ruffhouse Records|Ruffhouse; Columbia University; Dave Chappelle's Block Party|Block Party; Diamond certification|Diamond; Ms. Lauryn Hill|Ms. Hill`},
+ gem:`As the World Turns`},
 
 {id:'from-ethiopia', q:"Name a famous Black person from Ethiopia", like:"Haile Selassie", people:true, t:{
  b:`Haile Selassie; Abebe Bikila; Haile Gebrselassie; Marcus Samuelsson`,
@@ -17638,11 +17638,11 @@ const DATA = [
  r:`Mariah Huq; Lauren Speed|Lauren Speed-Hamilton; Kevin Powell`},
  gem:`Heather B.|Heather B. Gardner|Heather B Gardner|Heather Gardner`},
 
-{id:'life-carryout', q:"Name something you'd order from the neighborhood Chinese carry-out", like:"Wings and fries", t:{
- b:`Wings and fries|wings|chicken wings|wing dings|4 wings and fries; Shrimp fried rice|fried rice; General Tso's chicken|General Tsos|General Tso; Egg rolls|egg roll`,
- s:`Lemon pepper wings; Half and half|half & half`,
- l:`Chicken fried rice; Pork fried rice; Chicken lo mein|lo mein|shrimp lo mein; Sesame chicken; Orange chicken; Sweet and sour chicken|sweet and sour; Beef and broccoli|broccoli beef; Crab rangoon|crab rangoons; Boneless spare ribs|spare ribs; Pepper steak; Egg foo young|egg foo yung; Wonton soup; Hot and sour soup; Fried shrimp; Teriyaki chicken on a stick|chicken on a stick|teriyaki sticks; French fries|fries; Duck sauce; Hot sauce; Fried fish|whiting; Cheesesteak; Chicken nuggets|nuggets; Shrimp and broccoli; Honey chicken|honey wings; Chicken and broccoli`},
- gem:`Mumbo sauce|mambo sauce|mombo sauce`},
+{id:'music-albums2003', q:"Name an album by a Black artist released in 2003", like:"Get Rich or Die Tryin'", t:{
+ b:`Get Rich or Die Tryin'|Get Rich or Die Tryin; Dangerously in Love; Speakerboxxx/The Love Below|Speakerboxxx|The Love Below; The Black Album|Black Album`,
+ s:`The Diary of Alicia Keys|Diary of Alicia Keys; Chapter II`,
+ l:`Love & Life|Love and Life; After the Storm; Trap Muzik; Chicken-n-Beer|Chicken n Beer; Beg for Mercy; La Bella Mafia; This Is Not a Test!|This Is Not a Test; Dance with My Father; Comin' from Where I'm From|Comin from Where Im From; Soulful; Moodring; Street Dreams; Jackpot; Blood in My Eye; The Senior; Grand Champ; Cheers; And Then...|And Then`},
+ gem:`Worldwide Underground`},
 
 {id:'gen-breakup', q:"Name a breakup song by a Black artist", like:"Irreplaceable", t:{
  b:`Irreplaceable; Ex-Factor|Ex Factor; Un-Break My Heart|Unbreak My Heart; I Will Survive; Kill Bill`,
@@ -20333,7 +20333,52 @@ const DATA = [
  b:`Arthur Ashe wins Wimbledon|Arthur Ashe|Ashe; The Jeffersons premieres|The Jeffersons|Jeffersons; Thrilla in Manila|Ali vs Frazier|Ali-Frazier III`,
  s:`The Wiz opens on Broadway|The Wiz|Wiz; Frank Robinson becomes MLB's first Black manager|Frank Robinson`,
  l:`Lee Elder plays in the Masters|Lee Elder; Chappie James becomes the first Black four-star general|Daniel Chappie James|Chappie James; The Wiz wins the Tony for Best Musical|Tony Awards; Tiger Woods is born|Tiger Woods; Cooley High released|Cooley High; Mahogany released|Mahogany; Let's Do It Again released|Lets Do It Again; Minnie Riperton's Lovin' You hits No. 1|Lovin' You|Minnie Riperton; Earth, Wind & Fire's Shining Star hits No. 1|Shining Star|Earth Wind and Fire; Mozambique independence|Mozambique; Angola independence|Angola; Cape Verde independence|Cape Verde; Natalie Cole's This Will Be|This Will Be|Natalie Cole`},
- gem:`Wally Amos opens the first Famous Amos cookie store|Famous Amos|Wally Amos`}
+ gem:`Wally Amos opens the first Famous Amos cookie store|Famous Amos|Wally Amos`},
+
+{id:'music-hits2007', q:"Name a hit song by a Black artist from 2007", like:"Umbrella", t:{
+ b:`Umbrella; Crank That (Soulja Boy)|Crank That|Soulja Boy; No One; Buy U a Drank (Shawty Snappin')|Buy U a Drank|Buy You a Drink`,
+ s:`Party Like a Rockstar; Because of You`,
+ l:`Like a Boy; Shawty; Irreplaceable; Beautiful Girls; Bartender; Make Me Better; Int'l Players Anthem (I Choose You)|International Players Anthem|Int'l Players Anthem; This Is Why I'm Hot|This Is Why Im Hot; Throw Some D's|Throw Some Ds; Pop, Lock & Drop It|Pop Lock and Drop It; Wipe Me Down; A Bay Bay; Rock Yo Hips; Duffle Bag Boy; Get Me Bodied; Beautiful Liar; Hate That I Love You; Shut Up and Drive; Don't Matter|Dont Matter; The Way I Are; Ayo Technology; I Get Money; Big Things Poppin' (Do It)|Big Things Poppin; Let It Go; Like This; Tattoo; Me Love; Low; Promise; Like You'll Never See Me Again|Like Youll Never See Me Again`,
+ r:`Sorry, Blame It on Me|Sorry Blame It on Me`},
+ gem:`Bed`},
+
+{id:'media-movies2014', q:"Name a movie with a Black lead released in 2014", like:"Selma", t:{
+ b:`Selma; Ride Along; Think Like a Man Too; Top Five`,
+ s:`Get On Up; Dear White People`,
+ l:`Beyond the Lights; No Good Deed; About Last Night; Annie; The Equalizer|Equalizer; Addicted; The Single Moms Club|Single Moms Club; Belle; Hercules; Let's Be Cops|Lets Be Cops`,
+ r:`Keep On Keepin' On|Keep On Keepin On`},
+ gem:`Half of a Yellow Sun`},
+
+{id:'media-abc', q:"Name an ABC show with a Black lead or star", like:"Family Matters", t:{
+ b:`Family Matters; black-ish|Blackish|Black ish; Abbott Elementary; Hangin' with Mr. Cooper|Hangin with Mr Cooper; My Wife and Kids`,
+ s:`Scandal; Roots`,
+ l:`How to Get Away with Murder; Grey's Anatomy|Greys Anatomy; Sister, Sister|Sister Sister; Benson; What's Happening!!|Whats Happening; The Hughleys|Hughleys; Webster; mixed-ish|Mixedish|Mixed ish; The Wonder Years|Wonder Years; Me and the Boys; On Our Own; Gideon's Crossing|Gideons Crossing; Lost`,
+ r:`Thea; Mr. T and Tina|Mr T and Tina; The Jackson 5ive|Jackson 5ive|Jackson Five; Roots: The Next Generations|Roots The Next Generations; The Women of Brewster Place|Women of Brewster Place; Station 19; The Rookie|Rookie`},
+ gem:`Get Christie Love!|Get Christie Love`},
+
+{id:'sport-draft2005', q:"Name a Black player picked in the 2005 NBA Draft", like:"Chris Paul", people:true, t:{
+ b:`Chris Paul|CP3; Deron Williams; Andrew Bynum; Monta Ellis`,
+ s:`Lou Williams; Raymond Felton`,
+ l:`Marvin Williams; Danny Granger; Nate Robinson; Jarrett Jack; Gerald Green; Martell Webster; Ike Diogu; Sean May; Rashad McCants; Hakim Warrick; Antoine Wright; Joey Graham; Julius Hodge; Luther Head; Jason Maxiell; Wayne Simien; Brandon Bass; C.J. Miles|CJ Miles; Andray Blatche; Ryan Gomes; Salim Stoudamire; Ronny Turiaf; Ian Mahinmi; Johan Petro`},
+ gem:`Amir Johnson`},
+
+{id:'life-carryout', q:"Name something you'd order from the neighborhood Chinese carry-out", like:"Wings and fries", t:{
+ b:`Wings and fries|wings|chicken wings|wing dings|4 wings and fries; Shrimp fried rice|fried rice; General Tso's chicken|General Tsos|General Tso; Egg rolls|egg roll`,
+ s:`Lemon pepper wings; Half and half|half & half`,
+ l:`Chicken fried rice; Pork fried rice; Chicken lo mein|lo mein|shrimp lo mein; Sesame chicken; Orange chicken; Sweet and sour chicken|sweet and sour; Beef and broccoli|broccoli beef; Crab rangoon|crab rangoons; Boneless spare ribs|spare ribs; Pepper steak; Egg foo young|egg foo yung; Wonton soup; Hot and sour soup; Fried shrimp; Teriyaki chicken on a stick|chicken on a stick|teriyaki sticks; French fries|fries; Duck sauce; Hot sauce; Fried fish|whiting; Cheesesteak; Chicken nuggets|nuggets; Shrimp and broccoli; Honey chicken|honey wings; Chicken and broccoli`},
+ gem:`Mumbo sauce|mambo sauce|mombo sauce`},
+
+{id:'hist-1971', q:"Name something that happened in Black history in 1971", like:"Soul Train goes national", t:{
+ b:`Soul Train goes national|Soul Train; Ali vs. Frazier, the Fight of the Century|Fight of the Century|Ali vs Frazier|Ali Frazier; Congressional Black Caucus founded|Congressional Black Caucus|CBC; What's Going On released|What's Going On|Whats Going On`,
+ s:`Shaft released|Shaft; Operation PUSH founded|Operation PUSH|PUSH`,
+ l:`Theme from Shaft hits No. 1|Theme from Shaft; Sweet Sweetback's Baadasssss Song|Sweet Sweetback; Lew Alcindor becomes Kareem Abdul-Jabbar|Kareem Abdul-Jabbar|Kareem; Milwaukee Bucks win the NBA title|Bucks win the title; Supreme Court overturns Ali's draft conviction|Clay v. United States; Swann v. Charlotte-Mecklenburg busing ruling|Swann v. Charlotte-Mecklenburg|busing ruling; Bill Withers releases Ain't No Sunshine|Ain't No Sunshine|Aint No Sunshine; Jackson 5ive cartoon premieres|Jackson 5ive; Soul to Soul concert in Ghana|Soul to Soul; Roberto Clemente named World Series MVP|Roberto Clemente; Vida Blue wins MVP and Cy Young|Vida Blue; Pirates field the first all-Black and Latino lineup|all-minority lineup; There's a Riot Goin' On released|There's a Riot Goin' On|Theres a Riot Goin On`},
+ gem:`Satchel Paige inducted into the Hall of Fame|Satchel Paige|Satchel Paige Hall of Fame`},
+
+{id:'music-hits2012', q:"Name a hit song by a Black artist from 2012", like:"Diamonds", t:{
+ b:`Diamonds; Starships; Thinkin Bout You|Thinking About You; Climax`,
+ s:`Swimming Pools (Drank)|Swimming Pools; Adorn`,
+ l:`Where Have You Been; Pound the Alarm; No Lie; Birthday Song; Lotus Flower Bomb; Love on Top; Pyramids; Let Me Love You (Until You Learn to Love Yourself)|Let Me Love You; Heart Attack; Girl on Fire; Love Sosa; I Don't Like|I Dont Like; Pop That; Turn On the Lights; Rack City; Wicked Games; Scream; Take Care; Whistle; Wild Ones; Ball; Diced Pineapples; Lemme See; Leave You Alone; Cashin' Out|Ca$h Out|Cash Out`},
+ gem:`Love and War`}
 ];
 
 </script>
