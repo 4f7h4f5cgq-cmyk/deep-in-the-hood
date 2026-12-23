@@ -20679,7 +20679,7 @@ function judge(p, input) {
 //      word that only describes it ("Thriller song", "Pavlova cake")
 //   2. one more spelling slip than judge() forgives, on longer names ("Earth Wind an Fiyer")
 //   3. extra words ("Pavlova cake", "Dru Hill band"), missing words ("Fresh Prince", "Earth Wind"),
-//      a slip in each of several words ("Destinys Chlid"), or the last word of an everyday phrase ("hats" for "Church hats")
+//      a slip in each of several words ("Destinys Chlid"), or one telling word of a longer answer ("hats" for "Church hats", "rudolph" for "Rudolph the Red-Nosed Reindeer")
 // When two different answers fit equally well it proposes neither and asks for a little more.
 const FILLER = new Set(['the', 'a', 'an', 'and', 'of', 'song', 'songs', 'movie', 'film', 'show', 'tv', 'series', 'album', 'group',
   'band', 'team', 'book', 'novel', 'by', 'from', 'called', 'named', 'mr', 'mrs', 'ms', 'dr', 'with', 'feat', 'ft', 'featuring']);
@@ -20767,7 +20767,10 @@ function suggest(p, input) {
       // just the thing itself, without the word in front that says which kind ("hats" for "Church hats");
       // everyday phrases only, so a shared word never stands in for a name or a title
       const head = sig.length === 1 && a.low && !p.people && n >= 2 && n <= 3 && sig[0].length >= 3 && sameThing(sig[0], a.sig[n - 1]);
-      if (extra || missing || respelled || head) { found.add(e); break; }
+      // one telling word from anywhere in a longer answer ("rudolph" for "Rudolph the Red-Nosed Reindeer"); when the word
+      // is in two answers both are found, so pick() proposes neither and the game asks for more
+      const word = sig.length === 1 && !p.people && n >= 2 && n <= 5 && sig[0].length >= 5 && !DESCRIBE.has(sig[0]) && !STOP.has(sig[0]) && a.sig.some((x) => sameThing(sig[0], x));
+      if (extra || missing || respelled || head || word) { found.add(e); break; }
     }
   }
   return pick(found);
