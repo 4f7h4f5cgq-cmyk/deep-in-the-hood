@@ -20679,7 +20679,7 @@ function judge(p, input) {
 //      word that only describes it ("Thriller song", "Pavlova cake")
 //   2. one more spelling slip than judge() forgives, on longer names ("Earth Wind an Fiyer")
 //   3. extra words ("Pavlova cake", "Dru Hill band"), missing words ("Fresh Prince", "Earth Wind"),
-//      or a slip in each of several words ("Destinys Chlid")
+//      a slip in each of several words ("Destinys Chlid"), or the last word of an everyday phrase ("hats" for "Church hats")
 // When two different answers fit equally well it proposes neither and asks for a little more.
 const FILLER = new Set(['the', 'a', 'an', 'and', 'of', 'song', 'songs', 'movie', 'film', 'show', 'tv', 'series', 'album', 'group',
   'band', 'team', 'book', 'novel', 'by', 'from', 'called', 'named', 'mr', 'mrs', 'ms', 'dr', 'with', 'feat', 'ft', 'featuring']);
@@ -20706,7 +20706,9 @@ function closeIndex(p) {
   for (const v of idx.map.values()) {
     if (seen.has(v.e)) continue;
     seen.add(v.e);
-    const alts = (v.e.names || [v.e.name]).map((n) => toksOf(n)).map((t) => ({toks: t, sig: sigOf(t)}));
+    // low: an everyday phrase ("Church hats"), told from a name or title ("Dru Hill") by its lowercase last word
+    const alts = (v.e.names || [v.e.name]).map((n) => ({t: toksOf(n), low: /\s[^\sA-Z0-9]\S*$/.test(String(n).trim())}))
+      .map(({t, low}) => ({toks: t, sig: sigOf(t), low}));
     list.push({e: v.e, alts});
     for (const a of alts) {
       const k = numKey(a.toks).replace(/^(the|a|an)(?=.)/, '');
@@ -20719,6 +20721,8 @@ function closeIndex(p) {
 // Word w typed for word x of an answer: the same word, or one slip off a 5+ letter word (two on 8+ letters).
 const wordLike = (w, x) => w === x || (w.length >= 5 && x.length >= 5 && osa(w, x, w.length >= 8 ? 2 : 1) <= (w.length >= 8 ? 2 : 1));
 const within = (small, big) => { const used = new Set(); return small.every((w) => { const j = big.findIndex((x, i) => !used.has(i) && wordLike(w, x)); if (j < 0) return false; used.add(j); return true; }); };
+// The same word, give or take a plural s ("hat" for "hats").
+const sameThing = (w, x) => w === x || w + 's' === x || x + 's' === w;
 function suggest(p, input) {
   const k = keyOf(input);
   if (!k || judge(p, input) || ambiguous(p, input)) return null;
@@ -20760,7 +20764,10 @@ function suggest(p, input) {
         : a.sig[0].length >= 5 && sig.includes(a.sig[0]) && sig.every((w) => w === a.sig[0] || DESCRIBE.has(w)));
       const missing = sig.length >= 2 && sig.length < n && sig.length * 2 >= n && within(sig, a.sig);
       const respelled = n >= 2 && sig.length === n && within(sig, a.sig);
-      if (extra || missing || respelled) { found.add(e); break; }
+      // just the thing itself, without the word in front that says which kind ("hats" for "Church hats");
+      // everyday phrases only, so a shared word never stands in for a name or a title
+      const head = sig.length === 1 && a.low && !p.people && n >= 2 && n <= 3 && sig[0].length >= 3 && sameThing(sig[0], a.sig[n - 1]);
+      if (extra || missing || respelled || head) { found.add(e); break; }
     }
   }
   return pick(found);
