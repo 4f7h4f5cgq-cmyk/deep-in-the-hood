@@ -34,6 +34,12 @@ button,input{font:inherit;color:inherit}
 .stage{position:relative;min-height:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--plum)}
 #street{position:absolute;inset:0;width:100%;height:100%;display:block}
 .passing{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);padding:4px 10px;border-radius:8px;background:rgba(19,15,34,.72);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.passing{max-width:calc(100% - 72px)}
+.mute{position:absolute;right:6px;bottom:4px;width:44px;height:44px;padding:0;border:0;border-radius:12px;background:transparent;color:var(--cream);cursor:pointer;display:grid;place-items:center}
+.mute svg{width:32px;height:32px;padding:6px;border-radius:9px;background:rgba(19,15,34,.72);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mute:focus-visible{outline:3px solid var(--cream);outline-offset:-2px}
+.mute[aria-pressed="true"] .on{display:none}
+.mute[aria-pressed="false"] .off{display:none}
 .passing b{font-family:var(--display);font-weight:400;font-size:13px;letter-spacing:.04em;color:var(--amber)}
 .passing span.cap{font-size:13px;color:var(--cream);opacity:.9;min-width:0}
 .card{position:absolute;left:50%;top:12px;transform:translateX(-50%);width:min(560px,calc(100% - 24px));background:var(--glass);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:14px;padding:14px 18px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
@@ -90,7 +96,7 @@ details ul{margin:10px auto 2px;padding:0 0 0 18px;max-width:420px;display:grid;
 .row.play{flex-wrap:nowrap}
 .btn{font-family:var(--display);font-weight:400;letter-spacing:.06em;font-size:15px;padding:12px 18px;border-radius:10px;border:2px solid var(--amber);background:var(--amber);color:#21140A;cursor:pointer;white-space:nowrap;transition:transform .08s ease, filter .15s ease}
 .btn:hover{filter:brightness(1.07)}
-.btn:active{transform:translateY(1px)}
+.btn:active{transform:scale(.95)}
 .btn.ghost{background:transparent;color:var(--amber)}
 .btn.big{flex:1 1 220px;font-size:18px;padding:14px 18px}
 .btn:focus-visible,.answer:focus-visible{outline:3px solid var(--cream);outline-offset:2px}
@@ -125,6 +131,9 @@ details ul{margin:10px auto 2px;padding:0 0 0 18px;max-width:420px;display:grid;
 @keyframes gemglow{0%{box-shadow:0 0 0 0 rgba(255,201,74,.65)}100%{box-shadow:0 0 0 18px rgba(255,201,74,0)}}
 .tname.slam{animation:slam .5s .08s cubic-bezier(.2,1.2,.4,1) both}
 @keyframes slam{from{opacity:0;letter-spacing:.35em}to{opacity:1;letter-spacing:0}}
+.emojis span{display:inline-block;animation:dotpop .4s cubic-bezier(.2,1.6,.4,1) both}
+.num.punch{animation:punch .32s ease-out}
+@keyframes punch{0%{transform:scale(1)}30%{transform:scale(1.22)}100%{transform:scale(1)}}
 .dot.fill{animation:dotpop .45s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes dotpop{from{transform:scale(.2)}to{transform:scale(1)}}
 .ring.low{animation:beat 1s ease-in-out infinite}
@@ -151,12 +160,22 @@ details ul{margin:10px auto 2px;padding:0 0 0 18px;max-width:420px;display:grid;
 .board-msg.bad{color:var(--t-r);font-weight:700}
 .board-status{margin:0;font-size:13px;color:var(--t-l);font-weight:700}
 .board-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
-.board-list li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.03);font-variant-numeric:tabular-nums}
+.board-list li{display:grid;grid-template-columns:30px minmax(0,1fr) auto 32px;gap:10px;align-items:center;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.03);font-variant-numeric:tabular-nums}
 .board-list li.me{background:rgba(255,179,71,.14);box-shadow:inset 0 0 0 1px rgba(255,179,71,.5)}
 .board-list li.gap{display:block;background:none;padding:0;text-align:center;color:var(--muted)}
 .board-list .rk{font-family:var(--display);font-size:13px;color:var(--muted)}
 .board-list .nm{font-family:var(--display);font-size:16px;letter-spacing:.16em}
 .board-list .sc{font-family:var(--display);font-size:15px;color:var(--amber)}
+.board-list .flag{justify-self:end;width:44px;height:36px;margin:-4px -10px -4px 0;padding:0;border:0;background:none;color:var(--muted);cursor:pointer;display:grid;place-items:center;border-radius:8px}
+.board-list .flag svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.board-list .flag:hover{color:var(--cream)}
+.board-list .flag:focus-visible,.board-list .ask button:focus-visible{outline:3px solid var(--cream);outline-offset:-1px}
+.board-list li.ask{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 10px;font-size:13px}
+.board-list .ask button{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:8px 14px;min-height:40px;font-weight:700;font-size:13px;cursor:pointer}
+.board-list .ask button.yes{border-color:var(--t-r)}
+.board-list li.hid{display:block;color:var(--muted);font-size:13px}
+.board-fine{margin:0;font-size:12px;color:var(--muted)}
+.board-fine a{color:var(--amber)}
 .board-note{margin:0;font-size:13px;color:var(--muted)}
 .board-note a{color:var(--amber)}
 
@@ -181,6 +200,7 @@ details ul{margin:10px auto 2px;padding:0 0 0 18px;max-width:420px;display:grid;
   <main class="stage" id="stage">
     <canvas id="street" aria-hidden="true"></canvas>
     <div class="passing" aria-hidden="true"><b id="passName">THE BUS STOP</b><span class="cap" id="passCap">Last stop. Everybody off.</span></div>
+    <button class="mute" id="muteBtn" type="button" aria-label="Mute sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
 
     <section class="card title" id="titleCard">
       <h1>Deep in the Hood</h1>
@@ -196,6 +216,7 @@ details ul{margin:10px auto 2px;padding:0 0 0 18px;max-width:420px;display:grid;
           <li>Every point walks you 10 feet. 700 gets you to Grandma's house.</li>
           <li>One run a day. Practice as much as you want.</li>
           <li>Missed a day? <a href="https://dith.app/q/" target="_blank" rel="noopener" style="color:var(--amber)">See every past question and its answers</a>.</li>
+          <li id="howContact" hidden><a href="https://dith.app/privacy.html" target="_blank" rel="noopener" style="color:var(--amber)">Privacy and contact</a></li>
         </ul>
       </details>
       <p class="motto">Rarer answers, deeper you go.</p>
@@ -238,10 +259,11 @@ details ul{margin:10px auto 2px;padding:0 0 0 18px;max-width:420px;display:grid;
               <input class="board-name" id="bName" type="text" maxlength="5" placeholder="NAME" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-describedby="bMsg">
               <button class="btn" id="bPost" type="submit">Post score</button>
             </div>
-            <p class="board-msg" id="bMsg" aria-live="polite">Up to 5 letters. No numbers, symbols or spaces.</p>
+            <p class="board-msg" id="bMsg" aria-live="polite">Up to 5 letters. Everyone playing today can see it.</p>
           </form>
           <p class="board-status" id="bStatus" hidden aria-live="polite"></p>
           <ol class="board-list" id="bList"></ol>
+          <p class="board-fine" id="bFine">See a name that shouldn't be here? Tap the flag beside it. <a id="bPrivacy" href="https://dith.app/privacy.html" target="_blank" rel="noopener" hidden>Privacy and contact</a></p>
         </section>
         <div class="countdown" id="eCountdown"></div>
         <ol class="runlist" id="eList"></ol>
@@ -21055,6 +21077,59 @@ const store = {
 };
 const dayKey = (d) => `dith:v1:day:${d}`;
 
+// ---------- sound ----------
+// Every sound is made here with Web Audio, so there is nothing to download or license. The first tap
+// creates the one AudioContext (browsers block sound before that). Rarer answers get a longer, higher
+// climb; wrong guesses and the last-5-seconds tick stay quiet because they repeat. The button on the
+// street mutes it, and the choice is saved on the device.
+const Sound = (() => {
+  const KEY = 'dith:v1:muted';
+  let ac = null, out = null, muted = store.get(KEY) === true, lastStep = 0;
+  const HZ = (n) => 440 * Math.pow(2, (n - 69) / 12); // MIDI note to Hz
+  const wobble = (amt = 0.04) => 1 + (Math.random() * 2 - 1) * amt; // so repeats don't sound identical
+  function ctx() {
+    if (muted) return null;
+    try {
+      if (!ac) {
+        const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+        ac = new AC(); out = ac.createGain(); out.gain.value = 0.55;
+        const lim = ac.createDynamicsCompressor(); out.connect(lim); lim.connect(ac.destination);
+      }
+      if (ac.state !== 'running') ac.resume().catch(() => {});
+      return ac;
+    } catch (e) { return null; }
+  }
+  function note(hz, at, len, vol, type = 'triangle', to = hz) {
+    const t = ac.currentTime + at, o = ac.createOscillator(), g = ac.createGain();
+    o.type = type; o.frequency.setValueAtTime(hz, t); if (to !== hz) o.frequency.exponentialRampToValueAtTime(to, t + len);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    o.connect(g); g.connect(out); o.start(t); o.stop(t + len + 0.03);
+  }
+  const TUNE = { // [notes, seconds between them]: one key, a longer climb each tier
+    b: [[60], 0], s: [[60, 64], 0.09], l: [[60, 64, 67], 0.085], r: [[60, 64, 67, 72], 0.08],
+    o: [[60, 64, 67, 72, 76], 0.08], g: [[60, 64, 67, 72, 76, 79, 84], 0.075],
+  };
+  const play = (fn) => { if (!ctx()) return; try { fn(); } catch (e) {} };
+  return {
+    get muted() { return muted; },
+    set(v) { muted = !!v; store.set(KEY, muted); if (muted && ac) ac.suspend().catch(() => {}); else ctx(); },
+    unlock() { ctx(); },
+    tap() { play(() => note(330 * wobble(), 0, 0.06, 0.16)); },
+    hit(tier) { play(() => {
+      const [notes, gap] = TUNE[tier];
+      notes.forEach((n, i) => { note(HZ(n), i * gap, 0.34, 0.3); note(HZ(n + 12), i * gap, 0.2, 0.07, 'sine'); });
+      if (tier === 'g' || tier === 'o') for (const n of [48, 55, 60, 64, 70]) note(HZ(n), notes.length * gap, tier === 'g' ? 1.7 : 0.9, 0.11); // the chord they walk home on
+    }); },
+    miss() { play(() => { note(150 * wobble(0.08), 0, 0.16, 0.26, 'triangle', 95); }); },
+    near() { play(() => { note(HZ(67), 0, 0.12, 0.18); note(HZ(69), 0.09, 0.16, 0.18); }); },
+    late() { play(() => { note(HZ(55), 0, 0.26, 0.26); note(HZ(50), 0.17, 0.42, 0.26); }); },
+    tick(secs) { play(() => note(secs <= 1 ? 880 : 660, 0, 0.05, 0.12, 'sine')); },
+    step() { const now = performance.now(); if (now - lastStep < 300) return; lastStep = now; play(() => note(105 * wobble(0.1), 0, 0.05, 0.1, 'sine', 70)); },
+    end(tier) { play(() => { const up = {b: 2, l: 3, r: 4, o: 5, g: 6}[tier] || 2; [60, 64, 67, 72, 76, 79].slice(0, up).forEach((n, i) => note(HZ(n), i * 0.1, 0.4, 0.24)); for (const n of [48, 55, 64]) note(HZ(n), up * 0.1, 1.1, 0.12); }); },
+  };
+})();
+function muteLabel() { const b = $('#muteBtn'); b.setAttribute('aria-pressed', String(Sound.muted)); }
+
 // ---------- street scene ----------
 const Street = (() => {
   const cv = $('#street'), ctx = cv.getContext('2d');
@@ -21568,7 +21643,7 @@ const Street = (() => {
     if (i !== passIdx) { passIdx = i; $('#passName').textContent = LM[i].name.toUpperCase(); $('#passCap').textContent = LM[i].cap; }
   }
   function frame(now) {
-    if (anim) { const k = anim.dur ? Math.min(1, (now - anim.t0) / anim.dur) : 1; camFt = anim.from + (anim.to - anim.from) * ease(k); if (k >= 1) { const cb = anim.cb; anim = null; cb && cb(); } }
+    if (anim) { const k = anim.dur ? clamp((now - anim.t0) / anim.dur, 0, 1) : 1; camFt = anim.from + (anim.to - anim.from) * ease(k); if (k >= 1) { const cb = anim.cb; anim = null; cb && cb(); } }
     draw(now); updatePassing(); onTick && onTick(camFt);
     requestAnimationFrame(frame);
   }
@@ -21587,6 +21662,7 @@ const Street = (() => {
 // ---------- game ----------
 const S = {mode: 'idle', phase: 'title', day: dayNumber(), prompts: [], round: 0, results: [], score: 0, tries: []};
 let timerRaf = 0, deadline = 0, countdownTimer = 0, nextGuard = 0;
+let shownSecs = ROUND_SECONDS; // last whole second drawn, so the low-time tick sounds once a second
 let roundEnds = 0; // wall-clock end of the active question, saved so a reload resumes it with the time it had left
 const RING_LEN = 2 * Math.PI * 20;
 $('#ringProg').style.strokeDasharray = RING_LEN;
@@ -21608,8 +21684,9 @@ let shownScore = 0, scoreRaf = 0;
 function setScore(instant) {
   cancelAnimationFrame(scoreRaf);
   const from = shownScore, to = S.score, t0 = performance.now(), dur = instant || from === to ? 0 : 900;
+  if (dur && to > from) replay($('#hudScore'), 'punch');
   const step = (now) => {
-    const k = dur ? Math.min(1, (now - t0) / dur) : 1;
+    const k = dur ? Math.max(0, Math.min(1, (now - t0) / dur)) : 1; // a frame can carry a time just before t0
     shownScore = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3)));
     $('#hudScore').textContent = shownScore.toLocaleString();
     if (k < 1) scoreRaf = requestAnimationFrame(step);
@@ -21623,9 +21700,14 @@ function stageFx(cls, text, tier) {
   if (tier) el.style.setProperty('--tc', tierColor(tier));
   $('#stage').append(el); setTimeout(() => el.remove(), 1600);
 }
-Street.onTick = (ft) => { $('#hudFt').textContent = `${(Math.round(ft / 10) * 10).toLocaleString()} ft`; };
+let lastFt = 0;
+Street.onTick = (ft) => {
+  if (ft > lastFt && S.phase === 'result') Sound.step();
+  lastFt = ft;
+  $('#hudFt').textContent = `${(Math.round(ft / 10) * 10).toLocaleString()} ft`; };
 
 function titleScreen() {
+  $('#howContact').hidden = !CONTACT;
   S.phase = 'title'; S.mode = 'idle';
   setCards('title'); setBar('start'); renderDots();
   $('#hudRound').textContent = 'At the bus stop';
@@ -21682,13 +21764,14 @@ function showPrompt() {
   try { input.focus({preventScroll: true}); } catch (e) {}
   saveDaily(S.round);
   deadline = performance.now() + Math.max(0, Math.min(ROUND_SECONDS * 1000, roundEnds - Date.now()));
-  cancelAnimationFrame(timerRaf); tickTimer();
+  cancelAnimationFrame(timerRaf); shownSecs = ROUND_SECONDS; tickTimer();
 }
 function tickTimer() {
   const left = Math.max(0, deadline - performance.now()), secs = Math.ceil(left / 1000);
   $('#ringNum').textContent = secs;
   $('#ringProg').style.strokeDashoffset = RING_LEN * (1 - left / (ROUND_SECONDS * 1000));
   $('#ring').classList.toggle('low', secs <= 5);
+  if (secs !== shownSecs) { if (secs <= 5 && secs > 0 && secs < shownSecs) Sound.tick(secs); shownSecs = secs; }
   if (left <= 0) { submit($('#answer').value, true); return; }
   timerRaf = requestAnimationFrame(tickTimer);
 }
@@ -21714,18 +21797,21 @@ function submit(text, timeUp) {
   saveDaily(null);
   showResult(p, S.results[S.results.length - 1]);
   if (tier) {
+    Sound.hit(tier); buzz(tier);
     stageFx('floatpts', `+${pts}`, tier);
     Street.moveTo(S.score * FT_PER_PT, TIERS[tier].dur, tier === 'g' ? () => Street.burst() : null);
     if (tier === 'g' || tier === 'o') Street.cheer();
     if (tier === 'g') stageFx('flash');
-  } else { Street.shake(); Street.shrug(); }
+  } else { Sound.late(); Street.shake(); Street.shrug(); }
 }
+// Website only: a short buzz where the browser has one (Android). The store app has its own haptics.
+function buzz(tier) { if (window.DITH_APP || !navigator.vibrate) return; try { navigator.vibrate(tier === 'g' ? [18, 50, 18, 50, 40] : tier === 'o' || tier === 'r' ? 28 : 14); } catch (e) {} }
 // A near miss (see suggest): put the answer it reaches for in the box. Pressing Go again locks it in;
 // editing it is a fresh guess. Returns true when it handled the guess.
 function offer(p, input) {
   const c = suggest(p, input), el = $('#answer');
   if (!c) return false;
-  replay(el, 'close');
+  replay(el, 'close'); Sound.near();
   if (c.many) { setHint(`“${input}” is close to more than one answer. Add a little more.`, true); return true; }
   el.value = c.e.name; S.fix = {from: input, to: c.e.name};
   setHint(`“${input}” → ${c.e.name}? Press Go again to lock it in, or edit it.`, true);
@@ -21733,7 +21819,7 @@ function offer(p, input) {
   return true;
 }
 function nope(input) {
-  const el = $('#answer');
+  const el = $('#answer'); Sound.miss();
   // A name that fits more than one person on the list ("Jackson") isn't wrong: keep it typed and ask for more.
   if (ambiguous(S.prompts[S.round], input)) { replay(el, 'nope'); setHint(`More than one “${input}” is on the list. Add a first or last name.`); return; }
   el.value = ''; replay(el, 'nope');
@@ -21798,7 +21884,10 @@ function showEnd() {
   $('#eLabel').textContent = S.mode === 'daily' ? `Day #${S.day} · your run` : 'Practice run';
   $('#eName').textContent = b.name; $('#eLine').textContent = b.line;
   $('#eTotal').textContent = `${S.score} PTS · ${(S.score * FT_PER_PT).toLocaleString()} FT DEEP`;
-  $('#eEmojis').textContent = emojiRow();
+  // Each square lands a beat after the last, so the run reads left to right.
+  const row = $('#eEmojis'); row.textContent = '';
+  S.results.forEach((r, i) => { const e = document.createElement('span'); e.textContent = r.tier ? TIERS[r.tier].emoji : '⬛'; e.style.animationDelay = `${i * 90}ms`; row.append(e); });
+  Sound.end(b.tier);
   const st = S.mode === 'daily' ? streakNow() : 0, sEl = $('#eStreak');
   sEl.hidden = !st; sEl.textContent = st ? `🔥 ${st}-day streak` : '';
   if (st === 1) { const tip = document.createElement('span'); tip.textContent = ' · play tomorrow to make it 2'; sEl.append(tip); }
@@ -21993,6 +22082,10 @@ const BAD_EXACT = ['ASS', 'ASSES', 'AZZ', 'ARSE', 'HOE', 'HOES', 'TIT', 'TITS', 
   'HOMO', 'HOMOS', 'NIGER', 'TARD', 'WTF', 'FU', 'FFS', 'BJ', 'KYS', 'DAMN', 'CRAP', 'SEMEN', 'PUBE', 'PUBES'];
 const BOARD_TOP = 10;
 const boardKey = (d) => `dith:v1:board:${d}`;
+// The email players can write to. While it is empty the privacy and contact links stay hidden; once it is
+// filled in, tools/deploy.js also publishes store/privacy.html with it at dith.app/privacy.html.
+const CONTACT = '';
+const REPORTED = 'dith:v1:reported'; // ids this device reported; those names stay hidden on it
 let boardTimer = 0;
 function nameProblem(raw) {
   const n = String(raw || '').toUpperCase();
@@ -22035,6 +22128,17 @@ async function boardPost(day, name, score) {
   const code = r.status === 409 || body.code === '23505' ? 'dupe' : /name_/.test(msg) ? 'name' : /day_closed/.test(msg) ? 'closed' : /board_full/.test(msg) ? 'full' : 'error';
   throw Object.assign(new Error(code), {code});
 }
+// Flags one name for review. The database keeps one report per device per name and takes a name off the
+// board by itself once 3 different devices report it (tools/reports.sql).
+async function boardReport(id) {
+  const r = await fetch(`${BOARD.url}/rest/v1/reports`, {
+    method: 'POST', headers: boardHeaders({'Content-Type': 'application/json', Prefer: 'return=minimal'}),
+    body: JSON.stringify({score_id: id, player: playerId()}),
+  });
+  if (!r.ok && r.status !== 409) throw new Error('report'); // 409: this device already reported it
+}
+const reportedIds = () => { const v = store.get(REPORTED); return Array.isArray(v) ? v : []; };
+let asking = null; // id of the row whose "Report?" question is open, so the minute refresh doesn't close it
 function boardNote(text, withLink) {
   const list = $('#bList'); list.innerHTML = '';
   const p = document.createElement('p'); p.className = 'board-note'; p.textContent = text;
@@ -22047,12 +22151,36 @@ function renderBoard({rows, total}) {
   $('#bCount').textContent = total ? `${total} ${total === 1 ? 'name' : 'names'} today` : '';
   const list = $('#bList'); list.innerHTML = '';
   if (!rows.length) { boardNote('No names yet. Be the first on the block.'); return; }
+  const hidden = new Set(reportedIds()), again = () => renderBoard({rows, total});
   const row = (r, i) => {
-    const li = document.createElement('li'); if (mine && mine.id === r.id) li.className = 'me';
+    const li = document.createElement('li');
+    if (hidden.has(r.id)) { li.className = 'hid'; li.textContent = `#${i + 1} · Reported. Hidden on this device.`; return li; }
+    if (asking === r.id) {
+      li.className = 'ask';
+      const q = document.createElement('span'); q.textContent = `Report “${r.name}”?`;
+      const acts = document.createElement('span'), yes = document.createElement('button'), no = document.createElement('button');
+      yes.type = no.type = 'button'; yes.className = 'yes'; yes.textContent = 'Report'; no.textContent = 'Cancel';
+      no.addEventListener('click', () => { asking = null; again(); });
+      yes.addEventListener('click', async () => {
+        yes.disabled = no.disabled = true; yes.textContent = 'Sending…';
+        try { await boardReport(r.id); store.set(REPORTED, [...reportedIds(), r.id].slice(-200)); asking = null; again(); }
+        catch (e) { q.textContent = CONTACT ? `Couldn't send it. Email ${CONTACT}.` : "Couldn't send it. Try again in a minute."; yes.disabled = no.disabled = false; yes.textContent = 'Try again'; }
+      });
+      acts.append(no, ' ', yes); li.append(q, acts); setTimeout(() => { if (no.isConnected) no.focus({preventScroll: true}); }, 0);
+      return li;
+    }
+    if (mine && mine.id === r.id) li.className = 'me';
     const rk = document.createElement('span'); rk.className = 'rk'; rk.textContent = `#${i + 1}`;
     const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = r.name;
     const sc = document.createElement('span'); sc.className = 'sc'; sc.textContent = r.score;
-    li.append(rk, nm, sc); return li;
+    li.append(rk, nm, sc);
+    if (!(mine && mine.id === r.id)) {
+      const flag = document.createElement('button'); flag.type = 'button'; flag.className = 'flag'; flag.setAttribute('aria-label', `Report the name ${r.name}`);
+      flag.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h11l-2.5 4L17 12H6"/></svg>';
+      flag.addEventListener('click', () => { asking = r.id; again(); });
+      li.append(flag);
+    }
+    return li;
   };
   rows.slice(0, BOARD_TOP).forEach((r, i) => list.append(row(r, i)));
   const at = mine ? rows.findIndex((r) => r.id === mine.id) : -1;
@@ -22060,11 +22188,12 @@ function renderBoard({rows, total}) {
 }
 async function refreshBoard() {
   if (S.phase !== 'end' || $('#board').hidden) { clearInterval(boardTimer); return; }
+  if (asking) return; // someone is answering "Report?": leave the list alone until they do
   try { renderBoard(await boardLoad(S.day)); }
   catch (e) { onDith() ? boardNote("Couldn't reach the scoreboard. It'll try again in a minute.") : boardNote('The scoreboard lives at', true); }
 }
 function showBoard() {
-  clearInterval(boardTimer);
+  clearInterval(boardTimer); asking = null;
   const on = S.mode === 'daily' && !!BOARD.url && !!BOARD.key;
   $('#board').hidden = !on;
   if (!on) return;
@@ -22072,9 +22201,10 @@ function showBoard() {
   $('#bForm').hidden = !!mine || !onDith();
   $('#bStatus').hidden = !mine;
   if (mine) $('#bStatus').textContent = `You're on today's board as ${mine.name}.`;
+  $('#bFine').hidden = !onDith(); $('#bPrivacy').hidden = !CONTACT;
   const saved = store.get('dith:v1:boardname');
   $('#bName').value = typeof saved === 'string' && !nameProblem(saved) ? saved : '';
-  const msg = $('#bMsg'); msg.className = 'board-msg'; msg.textContent = 'Up to 5 letters. No numbers, symbols or spaces.';
+  const msg = $('#bMsg'); msg.className = 'board-msg'; msg.textContent = 'Up to 5 letters. Everyone playing today can see it.';
   $('#bCount').textContent = '';
   boardNote('Loading the board…');
   refreshBoard(); boardTimer = setInterval(refreshBoard, 60000);
@@ -22083,7 +22213,7 @@ $('#bName').addEventListener('input', () => {
   const el = $('#bName'), clean = el.value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 5);
   const msg = $('#bMsg');
   if (clean !== el.value.toUpperCase()) { msg.className = 'board-msg bad'; msg.textContent = 'Letters only, up to 5.'; }
-  else { msg.className = 'board-msg'; msg.textContent = 'Up to 5 letters. No numbers, symbols or spaces.'; }
+  else { msg.className = 'board-msg'; msg.textContent = 'Up to 5 letters. Everyone playing today can see it.'; }
   el.value = clean;
 });
 $('#bForm').addEventListener('submit', async (ev) => {
@@ -22107,6 +22237,11 @@ $('#bForm').addEventListener('submit', async (ev) => {
   } finally { btn.disabled = false; btn.textContent = 'Post score'; }
 });
 
+$('#muteBtn').addEventListener('click', () => { Sound.set(!Sound.muted); muteLabel(); Sound.tap(); });
+muteLabel();
+document.addEventListener('pointerdown', () => Sound.unlock(), {passive: true});
+document.addEventListener('keydown', () => Sound.unlock());
+document.addEventListener('click', (ev) => { const b = ev.target.closest && ev.target.closest('.btn'); if (b && b.id !== 'goBtn') Sound.tap(); });
 $('#startBtn').addEventListener('click', startDaily);
 $('#practiceBtn').addEventListener('click', startPractice);
 $('#practiceBtn2').addEventListener('click', () => { clearInterval(countdownTimer); startPractice(); });
